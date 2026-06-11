@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 version: "3.9"
 
@@ -10,3 +11,37 @@ services:
     restart: always
 
 
+=======
+version: "3.9"
+
+services:
+
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: sqlserver
+    environment:
+      ACCEPT_EULA: "Y"
+      SA_PASSWORD: "StrongPassw0rd!"
+    ports:
+      - "1431:1433"
+
+  backend:
+    build:
+      context: ./MedicalServicePlatform-backend
+    container_name: medical-backend
+    depends_on:
+      - sqlserver
+    ports:
+      - "5031:80"
+    environment:
+      ConnectionStrings__DefaultConnection: "Server=sqlserver,1431;Database=HOSDb;User Id=sa;Password=StrongPassw0rd!;TrustServerCertificate=True;"
+
+  frontend:
+    build:
+      context: ./MedicalServicePlatform-ui
+    container_name: medical-ui
+    depends_on:
+      - backend
+    ports:
+      - "4200:80"
+>>>>>>> 2e7466a949f1002b8b2bf11030437429cb538391

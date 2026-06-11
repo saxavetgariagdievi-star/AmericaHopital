@@ -1,0 +1,6 @@
+@MedicalServicePlatform_HostAddress = http://localhost:5031
+
+GET {{MedicalServicePlatform_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

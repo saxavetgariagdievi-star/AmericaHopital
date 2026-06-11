@@ -1,0 +1,201 @@
+{
+  "Files": [
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/Cardiology/kardioloq1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/Cardiology/kardioloq1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/Cardiology/kardioloq2.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/Cardiology/kardioloq2.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/Cardiology/kardioloq3.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/Cardiology/kardioloq3.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/Kani/Lachashvili1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/Kani/Lachashvili1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/Kani/Todua.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/Kani/Todua.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/Nana2.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/Nana2.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/Nino1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/Nino1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/artmologia/art1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/artmologia/art1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/artmologia/art2.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/artmologia/art2.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/artmologia/labarotia/lab1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/artmologia/labarotia/lab1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/hematology/meto1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/hematology/meto1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/labarotia/Manana.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/labarotia/Manana.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/labarotia/Nana2.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/labarotia/Nana2.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/labarotia/Nana3.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/labarotia/Nana3.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/labarotia/lab1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/labarotia/lab1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/nervoloq/Nino2.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/nervoloq/Nino2.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/nervoloq/ioseb.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/nervoloq/ioseb.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/nervoloq/nino.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/nervoloq/nino.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/patient/Pat.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/patient/Pat.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/patient/Pat1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/patient/Pat1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/patient/pat3.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/patient/pat3.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/patient/pat4.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/patient/pat4.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/patient/pat5.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/patient/pat5.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/patient/pat6.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/patient/pat6.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/patient/pat7.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/patient/pat7.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/pizoloqia/Nana2.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/pizoloqia/Nana2.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio10.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio10.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio2.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio2.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio3.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio3.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio4.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio4.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio5.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio5.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio6.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio6.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio7.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio7.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio8.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio8.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/radioloqia2/radio9.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/radioloqia2/radio9.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/tramvologia/tram.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/tramvologia/tram.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/tramvologia/tram1.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/tramvologia/tram1.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/tramvologia/tram2.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/tramvologia/tram2.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/tramvologia/tram3.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/tramvologia/tram3.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/tramvologia/tram4.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/tramvologia/tram4.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/tramvologia/tram5.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/tramvologia/tram5.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/tramvologia/tram6.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/tramvologia/tram6.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/tramvologia/tram7.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/tramvologia/tram7.jpg"
+    },
+    {
+      "Id": "/Users/macbookair/Desktop/MedicalServicePlatform/wwwroot/images/doctors/neurology/tramvologia/tram8.jpg",
+      "PackagePath": "staticwebassets/images/doctors/neurology/tramvologia/tram8.jpg"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.MedicalServicePlatform.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.build.MedicalServicePlatform.props",
+      "PackagePath": "build\\MedicalServicePlatform.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildMultiTargeting.MedicalServicePlatform.props",
+      "PackagePath": "buildMultiTargeting\\MedicalServicePlatform.props"
+    },
+    {
+      "Id": "obj/Debug/net8.0/staticwebassets/msbuild.buildTransitive.MedicalServicePlatform.props",
+      "PackagePath": "buildTransitive\\MedicalServicePlatform.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
