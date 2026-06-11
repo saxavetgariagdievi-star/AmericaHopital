@@ -1,0 +1,220 @@
+<header>
+    <div class="top-bar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="assets/foto/logo/logo1.jpg" alt="logo">
+            <span>Medical Hospital</span>
+        </div>
+        <div class="burger" (click)="toggleMobileMenu()" [class.open]="mobileMenuOpen">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <!-- NAVBAR -->
+        <nav class="navbar" [class.active]="mobileMenuOpen">
+
+            <a routerLink="/homes" routerLinkActive="active" (click)="closeAllMenus()">
+                <i class="ri-home-9-line"></i>
+                Home
+            </a>
+
+            <!-- DROPDOWN -->
+            <div class="dropdown">
+
+                <!-- BUTTON -->
+                <span class="dropbtn" (click)="toggleMenu()">
+                    <i class="ri-stethoscope-line"></i>
+                    Our Medical Services
+                    @if (!menuOpen) {
+                    <i class="ri-arrow-down-s-line arrow-icon"></i>
+                    }
+                    @if (menuOpen) {
+                    <i class="ri-close-line arrow-icon"></i>
+                    }
+                </span>
+                <!-- MENU -->
+                @if (menuOpen) {
+                <div class="dropdown-menu">
+                    <div class="mega-content">
+                        <!-- COLUMN -->
+                        <div class="column">
+                            <h3>Doctors</h3>
+                            <a routerLink="/doctors" routerLinkActive="active" (click)="closeAllMenus()">
+
+                                <i class="ri-home-heart-line"></i>
+                                All Doctors
+                            </a>
+                            <a routerLink="/departments">
+                                <i class="ri-hospital-line"></i>
+                                Departments
+                            </a>
+                            <a routerLink="/labresults" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-flask-line"></i>
+                                LabResult
+                            </a>
+                        </div>
+
+                        <div class="column">
+                            <h3>Authentication</h3>
+
+                            <a routerLink="/login" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-login-box-line"></i>
+                                Login
+                            </a>
+
+                            <a routerLink="/register" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-user-add-line"></i>
+                                Register
+                            </a>
+
+                            <a routerLink="/dashboard" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-dashboard-line"></i>
+                                Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+            <a routerLink="/appointments" routerLinkActive="active">
+                <i class="ri-calendar-check-line"></i>
+                Appointments
+            </a>
+            <a routerLink="/medicalRecords" routerLinkActive="active">
+
+                <i class="ri-file-list-3-line"></i>
+                MedicalRecord
+            </a>
+            <a routerLink="/payments" routerLinkActive="active">
+                <i class="ri-hand-coin-line"></i>
+                Payment
+            </a>
+        </nav>
+
+        <!-- SOCIAL -->
+        <div class="social-icon">
+
+            <a href="https://www.facebook.com/AmericanHospitalTbilisi">
+                <i class="ri-facebook-circle-fill by-icon"></i>
+            </a>
+
+            <a href="https://www.instagram.com/americanhospitaltbilisi/">
+                <i class="ri-instagram-line by-icon"></i>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=ta01X5NMoHI">
+                <i class="ri-youtube-line by-icon"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/company/american-hospital-tbilisi%E2%80%8E%E2%80%8E/">
+                <i class="ri-linkedin-box-line by-icon"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@aht_american_hospital?lang=en">
+                <i class="ri-tiktok-line by-icon"></i>
+            </a>
+
+        </div>
+
+    </div>
+</header>
+<div class="container">
+
+    <!-- LEFT: INVOICES -->
+    <div class="invoice-list">
+
+        <h3>Invoices</h3>
+
+        <div class="invoice-item" *ngFor="let inv of invoices" (click)="selectInvoices(inv)"
+            [class.active]="selectedInvoice?.id === inv.id">
+            <div class="inv-header">
+                <span class="inv-id">#{{ inv.id }}</span>
+                <span class="inv-amount">{{ inv.amount }} ₼</span>
+            </div>
+
+            <div class="inv-footer">
+                Remaining:
+                <b>{{ inv.amount - totalPaid }} ₼</b>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- RIGHT: PAYMENT PANEL -->
+    <div class="payment-box" *ngIf="selectedInvoice">
+
+        <!-- HEADER -->
+        <div class="payment-header">
+            <h2>Invoice #{{ selectedInvoice.id }}</h2>
+            <span class="badge">Active</span>
+        </div>
+
+        <!-- SUMMARY -->
+        <div class="summary">
+
+            <div class="card total">
+                <p>Total</p>
+                <h3>{{ selectedInvoice.amount }} ₼</h3>
+            </div>
+
+            <div class="card paid">
+                <p>Paid</p>
+                <h3>{{ totalPaid }} ₼</h3>
+            </div>
+
+            <div class="card remaining">
+                <p>Remaining</p>
+                <h3>{{ getRemaining() }} ₼</h3>
+            </div>
+
+        </div>
+
+        <!-- FORM -->
+        <div class="form">
+
+            <label>Payment Amount</label>
+            <input type="number" [(ngModel)]="payment.amount" placeholder="Enter amount" />
+
+            <label>Payment Method</label>
+            <select [(ngModel)]="payment.method">
+                <option [value]="PaymentMethod.Cash">Cash</option>
+                <option [value]="PaymentMethod.Card">Card</option>
+                <option [value]="PaymentMethod.Online">Online</option>
+                <option [value]="PaymentMethod.Insurance">Insurance</option>
+            </select>
+
+            <button (click)="makePayment()">Pay Now</button>
+
+            <p class="msg" [class.error]="paymentError">
+                {{ paymentMessage }}
+            </p>
+
+        </div>
+
+        <!-- HISTORY -->
+        <div class="history">
+
+            <h4>Payment History</h4>
+
+            <div class="payment-item" *ngFor="let p of payments">
+
+                <div class="row">
+                    <span class="amount">{{ p.amount }} ₼</span>
+
+                    <span class="method">
+                        {{ getMethodName(p.method) }}
+                    </span>
+
+                    <span class="status" [class]="getStatusName(p.status).toLowerCase()">
+                        {{ getStatusName(p.status) }}
+                    </span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

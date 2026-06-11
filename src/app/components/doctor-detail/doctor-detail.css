@@ -1,0 +1,54 @@
+.doctor-detail {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px;
+  display: flex;
+  gap: 30px;
+  align-items: center;
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+/* image */
+.doctor-detail img {
+  width: 250px;
+  height: 300px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+/* text side */
+.doctor-detail .info {
+  flex: 1;
+}
+
+.doctor-detail h2 {
+  margin-bottom: 10px;
+}
+
+.doctor-detail h4 {
+  color: #007bff;
+  margin-bottom: 15px;
+}
+
+.doctor-detail p {
+  color: #555;
+  line-height: 1.6;
+}
+
+/* button */
+.back-btn {
+  margin-top: 20px;
+  padding: 10px 16px;
+  border: none;
+  background: #007bff;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.back-btn:hover {
+  background: #0056b3;
+}

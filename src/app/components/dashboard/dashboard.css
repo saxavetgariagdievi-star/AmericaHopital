@@ -1,0 +1,102 @@
+.dashboard-container {
+  max-width: 900px;
+  margin: 60px auto;
+  padding: 30px;
+  background: linear-gradient(145deg, #f9fbff, #eef3ff);
+  border-radius: 18px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+  font-family: Arial, sans-serif;
+}
+
+/* Title */
+.dashboard-container h1 {
+  text-align: center;
+  font-size: 32px;
+  margin-bottom: 25px;
+  color: #4875a2;
+  letter-spacing: 1px;
+}
+
+/* User card */
+.dashboard-container div {
+  background: white;
+  padding: 20px;
+  border-radius: 14px;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+  transition: 0.3s ease;
+}
+
+.dashboard-container div:hover {
+  transform: translateY(-3px);
+}
+
+/* Text */
+.dashboard-container h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  color: #34495e;
+}
+
+.dashboard-container p {
+  font-size: 15px;
+  margin: 6px 0;
+  color: #555;
+}
+
+/* Logout button */
+.dashboard-container button {
+  display: block;
+  margin: 20px auto 0;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #ff4d4d, #ff1a1a);
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s ease;
+  box-shadow: 0 6px 15px rgba(255, 0, 0, 0.2);
+}
+
+.dashboard-container button:hover {
+  transform: scale(1.05);
+  background: linear-gradient(135deg, #ff1a1a, #e60000);
+}
+
+/* Responsive */
+
+@media screen and (max-width: 600px) and (max-width:550px) {
+  .dashboard-container {
+    margin: 15px;
+    padding: 18px;
+    border-radius: 14px;
+  }
+
+  .dashboard-container h1 {
+    font-size: 24px;
+  }
+
+  .dashboard-container h1 {
+    font-size: 24px;
+    margin-bottom: 18px;
+  }
+
+  .dashboard-container div {
+    padding: 15px;
+  }
+
+  .dashboard-container h2 {
+    font-size: 18px;
+  }
+
+  .dashboard-container p {
+    font-size: 13px;
+    line-height: 1.5;
+  }
+
+  .dashboard-container button {
+    padding: 11px;
+    font-size: 14px;
+  }
+}

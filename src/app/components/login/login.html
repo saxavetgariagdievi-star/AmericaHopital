@@ -1,0 +1,12 @@
+<div class="page">
+    <div class="auth-card">
+        <h2>Login</h2>
+
+        <input [(ngModel)]="userName" placeholder="Username">
+        <input [(ngModel)]="password" type="password" placeholder="Password">
+
+        <button (click)="login()" class="btn">Login</button>
+
+        <p><a routerLink="/register">Register</a></p>
+    </div>
+</div>

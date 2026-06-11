@@ -1,0 +1,512 @@
+<header>
+    <div class="top-bar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="assets/foto/logo/logo1.jpg" alt="logo">
+            <span>Medical Hospital</span>
+        </div>
+        <!-- BURGER (ONLY ONE SYSTEM) -->
+        <div class="burger" (click)="toggleMobileMenu()" [class.open]="mobileMenuOpen">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <!-- NAVBAR -->
+        <nav class="navbar" [class.active]="mobileMenuOpen">
+
+            <a routerLink="/homes" routerLinkActive="active" (click)="closeAllMenus()">
+                <i class="ri-home-9-line"></i>
+                Home
+            </a>
+
+            <!-- DROPDOWN -->
+            <div class="dropdown">
+
+                <!-- BUTTON -->
+                <span class="dropbtn" (click)="toggleMenu()">
+                    <i class="ri-stethoscope-line"></i>
+                    Our Medical Services
+                    @if (!menuOpen) {
+                    <i class="ri-arrow-down-s-line arrow-icon"></i>
+                    }
+                    @if (menuOpen) {
+                    <i class="ri-close-line arrow-icon"></i>
+                    }
+                </span>
+                <!-- MENU -->
+                @if (menuOpen) {
+                <div class="dropdown-menu" *ngIf="menuOpen">
+                    <div class="mega-content">
+                        <!-- COLUMN -->
+                        <div class="column">
+                            <h3>Doctors</h3>
+                            <a routerLink="/doctors" routerLinkActive="active" (click)="closeAllMenus()">
+
+                                <i class="ri-home-heart-line"></i>
+                                All Doctors
+                            </a>
+                            <a routerLink="/departments" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-hospital-line"></i>
+                                Departments
+                            </a>
+                            <a routerLink="/labresults" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-flask-line"></i>
+                                LabResult
+                            </a>
+                            <a routerLink="/payments" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-hand-coin-line"></i>
+                                Payment
+                            </a>
+                        </div>
+                        <!---Colum 2-->
+                        <div class="column">
+                            <h3>Authentication</h3>
+
+                            <a routerLink="/login" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-login-box-line"></i>
+                                Login
+                            </a>
+
+                            <a routerLink="/register" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-user-add-line"></i>
+                                Register
+                            </a>
+
+                            <a routerLink="/dashboard" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-dashboard-line"></i>
+                                Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+            <a routerLink="/appointments" routerLinkActive="active" (click)="closeAllMenus()">
+                <i class="ri-calendar-check-line"></i>
+                Appointments
+            </a>
+            <a routerLink="/medicalRecords" routerLinkActive="active" (click)="closeAllMenus()">
+
+                <i class="ri-file-list-3-line"></i>
+                MedicalRecord
+            </a>
+            <a routerLink="/hospitalMengment" routerLinkActive="active" (click)="closeAllMenus()">
+                <i class="ri-building-2-line"></i>
+                Hospital Status</a>
+        </nav>
+
+        <!-- SOCIAL -->
+        <div class="social-icon">
+
+            <a href="https://www.facebook.com/AmericanHospitalTbilisi">
+                <i class="ri-facebook-circle-fill by-icon"></i>
+            </a>
+
+            <a href="https://www.instagram.com/americanhospitaltbilisi/">
+                <i class="ri-instagram-line by-icon"></i>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=ta01X5NMoHI">
+                <i class="ri-youtube-line by-icon"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/company/american-hospital-tbilisi%E2%80%8E%E2%80%8E/">
+                <i class="ri-linkedin-box-line by-icon"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@aht_american_hospital?lang=en">
+                <i class="ri-tiktok-line by-icon"></i>
+            </a>
+
+        </div>
+
+    </div>
+</header>
+<section>
+
+    <!-- SWIPER -->
+    <swiper-container class="service-swiper" direction="vertical" effect="fade" loop="true"
+        autoplay='{"delay": 3000, "disableOnInteraction": false}' speed="1200" pagination="true">
+
+        <swiper-slide>
+            <div class="slide">
+                <img src="assets/foto/logo/service/ser3.png">
+                <div class="overlay">
+                    <h3>American Hospital</h3>
+                    <p>Modern medical care with advanced technology.</p>
+                    <button>Services</button>
+                </div>
+            </div>
+        </swiper-slide>
+
+        <swiper-slide>
+            <div class="slide">
+                <img src="assets/foto/logo/service/ser2.png">
+                <div class="overlay">
+                    <h3>Full Check-up</h3>
+                    <p>Complete health examination in one visit.</p>
+                    <button>Services</button>
+                </div>
+            </div>
+        </swiper-slide>
+        <swiper-slide>
+            <div class="slide">
+                <img src="assets/foto/logo/service/ser1.png">
+                <div class="overlay">
+                    <h3>Full Check-up</h3>
+                    <p>Complete health examination in one visit.</p>
+                    <button>Services</button>
+                </div>
+            </div>
+        </swiper-slide>
+    </swiper-container>
+
+    <!----------Section 3-->
+    <section class="modern-stats">
+        <div class="container">
+            <div class="stats-wrapper">
+
+                <!-- Kart 1: Açıq Mavi Tonu -->
+                <div class="glass-card blue-light">
+                    <div class="card-icon">
+                        <i class="ri-group-line"></i>
+                    </div>
+                    <div class="card-info">
+                        <span class="stat-num">900+</span>
+                        <p>Medical staff</p>
+                    </div>
+                </div>
+
+                <!-- Kart 2: Narıncı Tonu -->
+                <div class="glass-card orange-light">
+                    <div class="card-icon">
+                        <i class="ri-hotel-bed-line"></i>
+                    </div>
+                    <div class="card-info">
+                        <span class="stat-num">1800+</span>
+                        <p>Number of beds</p>
+                    </div>
+                </div>
+
+                <!-- Kart 3: Açıq Mavi Tonu -->
+                <div class="glass-card blue-light">
+                    <div class="card-icon">
+                        <i class="ri-shake-hands-line"></i>
+                    </div>
+                    <div class="card-info">
+                        <span class="stat-num">50+</span>
+                        <p>Medical direction</p>
+                    </div>
+                </div>
+
+                <!-- Kart 4: Narıncı Tonu -->
+                <div class="glass-card orange-light">
+                    <div class="card-icon">
+                        <i class="ri-hospital-line"></i>
+                    </div>
+                    <div class="card-info">
+                        <span class="stat-num">7000+</span>
+                        <p>Operation every year</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+    <!-----------Section 3------------>
+    <!-- Hospital Hero Section -->
+    <section class="hospital-hero">
+        <div class="hero-container">
+
+            <!-- Sol Tərəf -->
+            <div class="hero-text-content">
+                <h2 class="hero-title">For Perfecting your Health!</h2>
+                <p class="hero-desc">
+                    “American Hospital Tbilisi” — A multidisciplinary medical center that offers patients services based
+                    on
+                    international standards, the latest technologies, and an experienced medical team.
+                </p>
+                <button class="hero-btn">Learn More</button>
+            </div>
+
+            <!-- Sağ Tərəf -->
+            <div class="hero-image-wrapper">
+                <img src="assets/foto/logo/Hospital.jpg" alt="American Hospital Tbilisi Lobby">
+
+                <!-- YALNIZ BU İKON KLİKLƏNƏNDƏ VİDEO AÇILIR -->
+                <div class="video-play-button" (click)="openModal()">
+                    <i class="ri-play-fill"></i>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Video Modal -->
+    <div class="video-modal" *ngIf="isModalOpen" (click)="closeModal()">
+        <div class="modal-content" (click)="$event.stopPropagation()">
+
+            <!-- Bağlama düyməsi -->
+            <span class="close-btn" (click)="closeModal()">&times;</span>
+
+            <!-- Video Player -->
+            <div class="video-container">
+                <iframe *ngIf="safeVideoUrl" [src]="safeVideoUrl" frameborder="0" allow="autoplay; encrypted-media"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+        </div>
+    </div>
+
+    <!-------------4 Section -->
+    <section class="jci-section">
+        <div class="jci-container">
+            <div class="jci-image-wrapper">
+                <img src="assets/foto/logo/Fix.jpg" alt="JCI Accreditation Award">
+            </div>
+
+            <div class="jci-content">
+                <h2 class="jci-title">JCI ACCREDITATION</h2>
+                <p class="jci-description">
+                    The hospital is a proud holder of the **JCI (Joint Commission International)** accreditation,
+                    the highest standard for international healthcare quality.
+                    JCI accreditation is a globally recognized indicator that confirms
+                    a patient-centered approach, a high level of safety, and
+                    excellence in healthcare services.
+                </p>
+                <button class="jci-btn">LEARN MORE</button>
+            </div>
+        </div>
+    </section>
+    <!---5 Appointment Service Randevu-->
+    <section class="services-slider-section">
+        <div class="container">
+            <div class="section-header">
+                <h2 class="hero-title">A hospital equipped with the latest medical technologies</h2>
+                <button class="hero-btn">Learn more</button>
+            </div>
+
+            <swiper-container class="appointment-swiper" slides-per-view="1" space-between="25" loop="true" speed="1200"
+                autoplay-delay="3000" autoplay-disable-on-interaction="false" pagination="true"
+                breakpoints='{"768": {"slidesPerView": 2}, "1024": {"slidesPerView": 3}}'>
+
+                <!-- Cardiology Slide -->
+                <swiper-slide>
+                    <div class="service-card-item">
+                        <img src="assets/foto/logo/service2.jpg" alt="Interventional Cardiology">
+                        <div class="card-content">
+                            <h3>Interventional Cardiology</h3>
+                            <a routerLink="/appointments" class="details-btn">See full details</a>
+                        </div>
+                    </div>
+                </swiper-slide>
+
+                <!-- Surgery Slide -->
+                <swiper-slide>
+                    <div class="service-card-item">
+                        <img src="assets/foto/logo/service1.jpg" alt="Bariatric Surgery">
+                        <div class="card-content">
+                            <h3>Bariatric Department Of Surgery</h3>
+                            <a routerLink="/appointments" class="details-btn">See full details</a>
+                        </div>
+                    </div>
+                </swiper-slide>
+
+                <!-- Appointment Slide -->
+                <swiper-slide>
+                    <div class="service-card-item">
+                        <img src="assets/foto/logo/apponimet.jpg" alt="Online Appointment">
+                        <div class="card-content">
+                            <h3>Online Appointment</h3>
+                            <a routerLink="/appointments" class="details-btn">Book Now</a>
+                        </div>
+                    </div>
+                </swiper-slide>
+
+                <!-- Diagnostic Slide -->
+                <swiper-slide>
+                    <div class="service-card-item">
+                        <img src="assets/foto/logo/Chek-Up.jpg" alt="Check Up">
+                        <div class="card-content">
+                            <h3>General Check-Up</h3>
+                            <a routerLink="/departments" class="details-btn">See full details</a>
+                        </div>
+                    </div>
+                </swiper-slide>
+
+            </swiper-container>
+        </div>
+    </section>
+
+    <!--------6 Section 00 -->
+    <section class="hospital-cta-section">
+        <div class="cta-container">
+
+            <!-- Services Card -->
+            <div class="cta-card orange-gradient">
+                <div class="icon-wrapper">
+                    <i class="ri-hospital-line"></i> <!-- Remix Icon və ya oxşar -->
+                </div>
+                <h2>Services</h2>
+                <a routerLink="/medicalRecords" class="cta-btn">Learn more</a>
+            </div>
+
+            <!-- Doctors Card -->
+            <div class="cta-card orange-gradient">
+                <div class="icon-wrapper">
+                    <i class="ri-stethoscope-line"></i>
+                </div>
+                <h2>Doctors</h2>
+                <a routerLink="/doctors" class="cta-btn">Learn more</a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-----Section 7------>
+    <section class="management-section">
+        <div class="management-container">
+
+            <div class="management-info">
+                <h2 class="m-title">MENECLMENT</h2>
+                <h3 class="m-subtitle">Səhiyyənin qorunması — strateji baxış</h3>
+                <p class="m-description">
+                    Our team combines many years of experience, the main goal of which is to provide high-quality, safe
+                    and affordable
+                    medical services to patients.
+                    By implementing innovative technologies and a patient-centered approach, we are continuously
+                    evolving to improve the
+                    quality of service and create an environment where the treatment process is as simple and effective
+                    as possible.
+                </p>
+                <button class="m-btn">Learn More</button>
+            </div>
+
+            <div class="management-gallery">
+
+                <div class="m-card large">
+                    <img src="assets/foto/logo/bas.jpg" alt="Teymur Musayev">
+                    <div class="m-overlay">
+                        <h4>TEYMUR MUSAYEV</h4>
+                        <p>Direktor</p>
+                    </div>
+                </div>
+
+                <div class="m-card">
+                    <img src="assets/foto/logo/nino9.jpeg" alt="Nani Maşaraşvili">
+                    <div class="m-overlay">
+                        <h4>NANI MAŞARAŞVILI</h4>
+                        <p>Süfrə Xidməti Direktoru</p>
+                    </div>
+                </div>
+
+                <div class="m-card">
+                    <img src="assets/foto/logo/nervoloq/Nino1.jpg" alt="Giorgi Qotsadze">
+                    <div class="m-overlay">
+                        <h4>NINO GZIRASHVILI</h4>
+                        <p>Epilepsy And Sleep Disorders</p>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+    <footer class="modern-footer">
+        <div class="footer-container">
+
+            <!-- LEFT -->
+            <div class="footer-about">
+                <div class="footer-logo">
+                    <img src="assets/foto/logo/logo1.jpg" alt="Medical Hospital Logo">
+                    <h2>Medical Hospital</h2>
+                </div>
+
+                <p>
+                    American Hospital Tbilisi is a multidisciplinary medical center
+                    providing international-standard healthcare services with modern
+                    technology and experienced doctors.
+                </p>
+
+                <div class="footer-social">
+                    <a href="https://www.facebook.com/AmericanHospitalTbilisi"><i
+                            class="ri-facebook-circle-fill"></i></a>
+                    <a href="https://www.instagram.com/americanhospitaltbilisi/"><i class="ri-instagram-line"></i></a>
+                    <a href="https://www.youtube.com/watch?v=ta01X5NMoHI"><i class="ri-youtube-line"></i></a>
+                    <a href="https://www.linkedin.com/company/american-hospital-tbilisi%E2%80%8E%E2%80%8E/"><i
+                            class="ri-linkedin-box-line"></i></a>
+                    <a href="https://www.tiktok.com/@aht_american_hospital?lang=en"><i class="ri-tiktok-line"></i></a>
+                </div>
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div class="footer-links">
+                <h3>Quick Links</h3>
+
+                <a routerLink="/homes" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Home</a>
+                <a routerLink="/doctors" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Doctors</a>
+                <a routerLink="/departments" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i>
+                    Departments</a>
+                <a routerLink="/appointments" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i>
+                    Appointment</a>
+                <a routerLink="/medicalRecords" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Medical
+                    Records</a>
+                <a routerLink="/labresults" routerLinkActive="active">
+                    <i class="ri-arrow-right-s-line"></i>
+                    LabResult
+                </a>
+                <a routerLink="/payments" routerLinkActive="active">
+                    <i class="ri-arrow-right-s-line"></i>
+                    Payment
+                </a>
+            </div>
+
+            <!-- SERVICES -->
+            <div class="footer-links">
+                <h3>Our Services</h3>
+
+                <a href="#"><i class="ri-heart-pulse-line"></i> Cardiology</a>
+                <a href="#"><i class="ri-medicine-bottle-line"></i> Laboratory</a>
+                <a href="#"><i class="ri-hospital-line"></i> Surgery</a>
+                <a href="#"><i class="ri-mental-health-line"></i> Check-Up</a>
+                <a href="#"><i class="ri-capsule-line"></i> Emergency Care</a>
+            </div>
+
+            <!-- CONTACT -->
+            <div class="footer-contact">
+                <h3>Contact Us</h3>
+
+                <p><i class="ri-map-pin-line"></i> Tbilisi, Georgia</p>
+                <p><i class="ri-phone-line"></i> +995 555 000 000</p>
+                <p><i class="ri-mail-line"></i> info@medicalhospital.com</p>
+                <p><i class="ri-time-line"></i> 24/7 Emergency Service</p>
+            </div>
+
+            <!-- DYNAMIC HOSPITAL DATA -->
+            <div class="footer-content">
+                <h3>Hospitals</h3>
+
+                @for (h of hospitals; track h.id) {
+                <div class="hospital-item">
+                    <p><i class="ri-hospital-line"></i> {{ h.hospitalName }}</p>
+                    <p><i class="ri-map-pin-line"></i> {{ h.address }}</p>
+                    <p><i class="ri-mail-line"></i> {{ h.email }}</p>
+                </div>
+                }
+
+            </div>
+
+        </div>
+
+        <!-- BOTTOM -->
+        <div class="footer-bottom">
+            <p>© 2026 Medical Hospital. All Rights Reserved.</p>
+        </div>
+
+    </footer>
+
+    <button class="scroll-top-btn" [class.show]="showScrollBtn" (click)="ScrollToTop()">
+        ↑
+    </button>

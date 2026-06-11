@@ -1,0 +1,12 @@
+<div class="doctor-detail" *ngIf="doctor">
+
+    <img [src]="'http://localhost:5031/' + doctor.imgUrl" />
+
+    <div class="info">
+        <h2>{{ doctor.lastName }}</h2>
+        <h4>{{ doctor.specialization }}</h4>
+
+        <p>{{ doctor.biography }}</p>
+    </div>
+
+</div>

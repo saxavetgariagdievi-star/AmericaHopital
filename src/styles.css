@@ -1,1 +1,44 @@
-/* You can add global styles to this file, and also import other style files */
+.auth-container {
+  width: 300px;
+  margin: 80px auto;
+  padding: 20px;
+  border-radius: 10px;
+  box-shadow: 0 0 10px #ccc;
+  text-align: center;
+}
+
+.auth-container input {
+  width: 100%;
+  margin: 8px 0;
+  padding: 10px;
+}
+
+.auth-container button {
+  width: 100%;
+  padding: 10px;
+  background: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.dashboard {
+  padding: 20px;
+}
+
+.card {
+  padding: 15px;
+  border-radius: 10px;
+  background: #f5f5f5;
+  width: 300px;
+}
+
+.logout-btn {
+  margin-top: 20px;
+  padding: 10px;
+  background: red;
+  color: white;
+  border: none;
+}
+
+
