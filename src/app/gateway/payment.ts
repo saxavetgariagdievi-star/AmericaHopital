@@ -66,4 +66,38 @@ export class PaymentService
       data
     );
   }
+
+  // =========================
+  // GET BY ID
+  // =========================
+  getById(id: number): Observable<ApiResponse<Payment>>
+  {
+    return this.api.get<ApiResponse<Payment>>(
+      `${this.endpoint}/${id}`
+    );
+  }
+
+  // =========================
+  // UPDATE
+  // =========================
+  update(
+    id: number,
+    payment: Payment
+  ): Observable<ApiResponse<any>>
+  {
+    return this.api.put<ApiResponse<any>>(
+      `${this.endpoint}/${id}`,
+      payment
+    );
+  }
+
+  // =========================
+  // DELETE
+  // =========================
+  delete(id: number): Observable<ApiResponse<any>>
+  {
+    return this.api.delete<ApiResponse<any>>(
+      `${this.endpoint}/${id}`
+    );
+  }
 }

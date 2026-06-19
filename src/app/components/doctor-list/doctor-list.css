@@ -611,6 +611,69 @@ input::placeholder {
     color: #cbd5e1;
 }
 
+/* ================= VERIFY BUTTON ================= */
+.btn-verify {
+  padding: 9px 14px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #3b82f6, #2563eb);
+  color: white;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  box-shadow: 0 6px 15px rgba(37, 99, 235, 0.25);
+  min-width: 150px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* HOVER */
+.btn-verify:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 22px rgba(37, 99, 235, 0.35);
+}
+
+/* CLICK */
+.btn-verify:active {
+  transform: scale(0.96);
+}
+
+/* DISABLED (loading state) */
+.btn-verify:disabled {
+  background: #94a3b8;
+  cursor: not-allowed;
+  box-shadow: none;
+  transform: none;
+  opacity: 0.8;
+}
+
+/* ================= SUCCESS MESSAGE ================= */
+.success-box {
+  margin-top: 8px;
+  padding: 8px 12px;
+  background: #dcfce7;
+  border: 1px solid #86efac;
+  color: #166534;
+  border-radius: 8px;
+  font-size: 13px;
+  display: inline-block;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* FADE ANIMATION */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
 /* ================= BOTTOM ================= */
 .footer-bottom {
     margin-top: 40px;
@@ -677,6 +740,15 @@ input::placeholder {
 .navbar a::after {
     content: none !important;
 }
+
+
+
+/* =================== FORM DUZELMESI ======================*/
+
+
+
+
+
 
 /* =======================================================
    ================= MODERN HOSPITAL UX ==================

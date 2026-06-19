@@ -79,6 +79,10 @@
                                 <i class="ri-dashboard-line"></i>
                                 Dashboard
                             </a>
+                            <a routerLink="/patient" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-wheelchair-line"></i>
+                                Patient
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -125,114 +129,86 @@
 
     </div>
 </header>
+
 <div class="appointment-page">
 
     <!-- HEADER -->
     <div class="appointment-header">
-
         <div>
             <h1>Appointments</h1>
-            <p>Modern hospital appointment management system</p>
+            <p>Hospital Management System</p>
         </div>
 
-        <a routerLink="/appointments" class="add-btn">
-            <i class="ri-add-line"></i>
-            Create Appointment
-        </a>
-
+        <button class="add-btn" (click)="openModal()">
+            + Create Appointment
+        </button>
     </div>
 
-    <!-- SEARCH -->
-    <div class="search-box">
-        <i class="ri-search-line"></i>
-
-        <input type="text" placeholder="Search appointments...">
-    </div>
-
-    <!-- GRID -->
+    <!-- CARDS -->
     <div class="appointment-grid">
 
         <div class="appointment-card" *ngFor="let item of appointments">
 
-            <!-- TOP -->
             <div class="card-top">
 
                 <div class="avatar">
-                    {{ item.patientName?.charAt(0) }}
+                    {{ item.patientName?.charAt(0) || 'P' }}
                 </div>
 
-                <div class="card-user">
-
+                <div>
                     <h3>{{ item.patientName }}</h3>
-
-                    <span>
-                        Doctor: {{ item.doctorName }}
-                    </span>
-
+                    <span>Doctor: {{ item.doctorName }}</span>
                 </div>
 
-                <!-- STATUS (FIXED ENUM VERSION) -->
-                <div class="status" [ngClass]="{
-                        'pending': item.status === appointmentStatus.Pending,
-                        'approved': item.status === appointmentStatus.Approved,
-                        'cancelled': item.status === appointmentStatus.Cancelled,
-                        'completed': item.status === appointmentStatus.Completed
-                     }">
-
-                    {{
-                    item.status === appointmentStatus.Pending ? 'Pending' :
-                    item.status === appointmentStatus.Approved ? 'Approved' :
-                    item.status === appointmentStatus.Cancelled ? 'Cancelled' :
-                    'Completed'
-                    }}
-
+                <div class="status" [ngClass]="getStatusClass(item.status)">
+                    {{ getStatusText(item.status) }}
                 </div>
 
             </div>
 
-            <!-- BODY -->
             <div class="card-body">
-
-                <div class="info-box">
-                    <i class="ri-calendar-event-line"></i>
-
-                    <div>
-                        <small>Date</small>
-                        <p>{{ item.appointmentDate | date:'dd MMM yyyy' }}</p>
-                    </div>
-                </div>
-
-                <div class="info-box">
-                    <i class="ri-time-line"></i>
-
-                    <div>
-                        <small>Start Time</small>
-                        <p>{{ item.startTime }}</p>
-                    </div>
-                </div>
-
-                <div class="info-box">
-                    <i class="ri-timer-line"></i>
-
-                    <div>
-                        <small>End Time</small>
-                        <p>{{ item.endTime }}</p>
-                    </div>
-                </div>
-
+                <p><b>Date:</b> {{ item.appointmentDate | date:'dd MMM yyyy' }}</p>
+                <p><b>Time:</b> {{ item.startTime }} - {{ item.endTime }}</p>
             </div>
 
-            <!-- FOOTER -->
             <div class="card-footer">
+                <button class="edit-btn" (click)="edit(item)">Edit</button>
+                <button class="delete-btn" (click)="delete(item.id)">Delete</button>
+            </div>
 
-                <a [routerLink]="['/appointment-edit', item.id]" class="edit-btn">
-                    <i class="ri-edit-line"></i>
-                    Edit
-                </a>
+        </div>
 
-                <button class="delete-btn" (click)="delete(item.id)">
-                    <i class="ri-delete-bin-6-line"></i>
-                    Delete
+    </div>
+
+    <!-- MODAL -->
+    <div class="modal-backdrop" *ngIf="isModalOpen">
+
+        <div class="modal">
+
+            <h2>{{ selectedAppointmentId ? 'Edit' : 'Create' }} Appointment</h2>
+
+            <input type="number" placeholder="Patient ID" [(ngModel)]="patientId">
+            <input type="number" placeholder="Doctor ID" [(ngModel)]="doctorId">
+
+            <select [(ngModel)]="status">
+                <option [value]="appointmentStatus.Pending">Pending</option>
+                <option [value]="appointmentStatus.Approved">Approved</option>
+                <option [value]="appointmentStatus.Cancelled">Cancelled</option>
+                <option [value]="appointmentStatus.Completed">Completed</option>
+            </select>
+
+            <input type="date" [(ngModel)]="appointmentDate">
+            <input type="time" [(ngModel)]="startTime">
+            <input type="time" [(ngModel)]="endTime">
+
+            <div class="modal-actions">
+
+                <button class="save-btn" (click)="submit()">
+                    Save
+                </button>
+
+                <button class="cancel-btn" (click)="closeModal()">
+                    Cancel
                 </button>
 
             </div>
@@ -242,6 +218,11 @@
     </div>
 
 </div>
+
+
+
+
+
 <footer class="modern-footer">
     <div class="footer-container">
 

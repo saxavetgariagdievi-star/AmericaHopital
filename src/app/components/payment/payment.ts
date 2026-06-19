@@ -38,6 +38,17 @@ export class PaymentComponent implements OnInit
     amount: 0,
     method: PaymentMethod.Cash
   };
+  // ================= CRUD =================
+
+  selectedPaymentId = 0;
+
+  editPayment: Payment = {
+    invoiceId: 0,
+    amount: 0,
+    method: PaymentMethod.Cash,
+    status: PaymentStatus.Pending,
+    transactionCode: ''
+  };
 
   constructor(
     private invoiceService: InvoiceService,
@@ -258,5 +269,107 @@ export class PaymentComponent implements OnInit
         'auto'
       );
     }
+  }
+
+  // ================= GET PAYMENT BY ID =================
+
+  getPaymentById(id: number): void
+  {
+    this.paymentService.getById(id).subscribe({
+      next: (res) =>
+      {
+        if (res.status)
+        {
+          this.editPayment = { ...res.data };
+          this.selectedPaymentId = id;
+        }
+      },
+      error: (err) =>
+      {
+        console.error(err);
+        this.setMessage('Payment tapılmadı', true);
+      }
+    });
+  }
+
+  // ================= UPDATE PAYMENT =================
+
+  updatePayment(): void
+  {
+    if (!this.selectedPaymentId)
+    {
+      this.setMessage('Payment seçilməyib', true);
+      return;
+    }
+
+    this.paymentService
+      .update(this.selectedPaymentId, this.editPayment)
+      .subscribe({
+        next: (res) =>
+        {
+          if (res.status)
+          {
+            this.setMessage(
+              'Payment uğurla yeniləndi',
+              false
+            );
+
+            if (this.selectedInvoice)
+            {
+              this.loadPayments(this.selectedInvoice.id);
+              this.loadTotal(this.selectedInvoice.id);
+              this.loadInvoiceById(this.selectedInvoice.id);
+            }
+
+            this.selectedPaymentId = 0;
+          }
+        },
+        error: (err) =>
+        {
+          console.error(err);
+          this.setMessage(
+            'Payment yenilənmədi',
+            true
+          );
+        }
+      });
+  }
+
+  // ================= DELETE PAYMENT =================
+
+  deletePayment(id: number): void
+  {
+    if (!confirm('Payment silinsin?'))
+    {
+      return;
+    }
+
+    this.paymentService.delete(id).subscribe({
+      next: (res) =>
+      {
+        if (res.status)
+        {
+          this.setMessage(
+            'Payment silindi',
+            false
+          );
+
+          if (this.selectedInvoice)
+          {
+            this.loadPayments(this.selectedInvoice.id);
+            this.loadTotal(this.selectedInvoice.id);
+            this.loadInvoiceById(this.selectedInvoice.id);
+          }
+        }
+      },
+      error: (err) =>
+      {
+        console.error(err);
+        this.setMessage(
+          'Payment silinmədi',
+          true
+        );
+      }
+    });
   }
 }

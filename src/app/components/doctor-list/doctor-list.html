@@ -77,6 +77,10 @@
                                 <i class="ri-dashboard-line"></i>
                                 Dashboard
                             </a>
+                            <a routerLink="/patient" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-wheelchair-line"></i>
+                                Patient
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -94,6 +98,8 @@
             <a routerLink="/hospitalMengment" routerLinkActive="active" (click)="closeAllMenus()">
                 <i class="ri-building-2-line"></i>
                 Hospital Status</a>
+            <input type="text" placeholder="Search medical records..." #searchInput
+                (input)="searchDoctors(searchInput.value)">
         </nav>
 
         <!-- SOCIAL -->
@@ -124,6 +130,10 @@
     </div>
 </header>
 
+
+
+<!--------------Hekim Bolmesini Kard Hissesi----------------->
+
 <section class="doctor-list-section">
 
     @if (loading) {
@@ -148,7 +158,6 @@
             <h6 class="doctor-specialization">
                 {{ item.specialization }}
             </h6>
-
             <button class="detail-btn" (click)="goToDetail(item.id)">
                 View Details
             </button>
@@ -156,6 +165,21 @@
             <button class="video-btn" (click)="openModal()">
                 <i class="ri-play-circle-line"></i>
             </button>
+            <button class="btn-verify" (click)="sendVerification(item.email)"
+                [disabled]="doctorLoadingId === item.email">
+                <span *ngIf="doctorLoadingId !== item.email">
+                    Send Verification
+                </span>
+
+                <span *ngIf="doctorLoadingId === item.email">
+                    Sending...
+                </span>
+            </button>
+
+            <!-- ✅ SUCCESS MESSAGE (EMAIL SHOW) -->
+            <div class="success-box" *ngIf="verifiedEmail === item.email">
+                ✔ Verification sent to: <b>{{ verifiedEmail }}</b>
+            </div>
 
         </div>
     </div>
@@ -171,6 +195,8 @@
     }
 
 </section>
+
+<!------------Video Bolmesi-->
 
 <div class="video-modal" *ngIf="isModalOpen">
     <div class="video-box">

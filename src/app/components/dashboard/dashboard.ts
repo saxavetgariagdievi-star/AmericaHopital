@@ -1,46 +1,131 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, HostListener, OnInit, Renderer2 } from '@angular/core';
 import { AuthService } from '../../gateway/auth';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { User } from '../../models/user.model';
-import { ApiResponse } from '../../models/api-response';
+import { Router, RouterLink, RouterLinkActive } from '@angular/router';
+import { DomSanitizer } from '@angular/platform-browser';
 
 @Component({
-  selector: 'app-dashboard',
-  standalone: true,
-  imports: [CommonModule, FormsModule],
-  styleUrls: ['./dashboard.css'],
-  templateUrl: './dashboard.html'
+    selector: 'app-dashboard',
+    standalone: true,
+    imports: [CommonModule, FormsModule, RouterLink, RouterLinkActive],
+    styleUrls: ['./dashboard.css'],
+    templateUrl: './dashboard.html'
 })
 export class DashboardComponent implements OnInit
 {
 
-  user: User | null = null;
+    user: any;
 
-  constructor(private auth: AuthService) { }
+    isDropdownOpen: boolean = false;
+    mobileMenuOpen = false;
+    menuOpen = false;
+    isModalOpen: boolean = false;
 
-  ngOnInit(): void
-  {
-    this.getMe();
-  }
 
-  getMe()
-  {
-    this.auth.me().subscribe({
-      next: (res: ApiResponse<User>) =>
-      {
-        this.user = res.data;
-      },
-      error: (err) =>
-      {
-        console.log(err);
-      }
-    });
-  }
+    constructor(private authService: AuthService,
+        private router: Router,
+        private sanitizer: DomSanitizer,
+        private renderer: Renderer2
+    ) { }
 
-  logout()
-  {
-    this.auth.logout();
-    location.href = '/login';
-  }
+    ngOnInit()
+    {
+
+        const userId = 1; // TEST VALUE (vacibdir)
+
+        this.authService.getMe(userId).subscribe({
+            next: (res: any) =>
+            {
+                console.log('USER:', res);
+                this.user = res.data;
+            },
+            error: (err) =>
+            {
+                console.log('ERROR:', err);
+            }
+        });
+    }
+
+
+    /* ================= MOBILE MENU ================= */
+    toggleMobileMenu(): void
+    {
+        this.mobileMenuOpen = !this.mobileMenuOpen;
+
+        this.renderer.setStyle(
+            document.body,
+            'overflow',
+            this.mobileMenuOpen ? 'hidden' : 'auto'
+        );
+    }
+    /* ================= DESKTOP MENU ================= */
+    toggleMenu()
+    {
+        this.menuOpen = !this.menuOpen;
+    }
+    // ================= DROPDOWN =================
+    toggleDropdown(event: Event): void
+    {
+        event.stopPropagation();
+        this.isDropdownOpen = !this.isDropdownOpen;
+    }
+    @HostListener('document:click', ['$event'])
+    onDocumentClick(event: Event): void
+    {
+
+        const target = event.target as HTMLElement;
+
+        // dropdown xaricinə click
+        if (!target.closest('.dropdown'))
+        {
+            this.isDropdownOpen = false;
+            this.menuOpen = false;
+        }
+
+        // burger xaricinə click
+        if (
+            !target.closest('.burger') &&
+            !target.closest('.navbar')
+        )
+        {
+            this.mobileMenuOpen = false;
+
+            this.renderer.setStyle(
+                document.body,
+                'overflow',
+                'auto'
+            );
+        }
+    }
+
+    @HostListener('document:keydown.escape')
+    onEscape(): void
+    {
+        this.closeAllMenus();
+    }
+    closeModal()
+    {
+        this.isModalOpen = false;
+        document.body.style.overflow = "auto";
+    }
+
+    /* CLOSE ALL */
+    closeAllMenus(): void
+    {
+        this.mobileMenuOpen = false;
+        this.menuOpen = false;
+
+        this.renderer.setStyle(
+            document.body,
+            'overflow',
+            'auto'
+        );
+    }
+
+    goDashboard(): void
+    {
+        this.router.navigate(['/homes']);
+    }
 }
+

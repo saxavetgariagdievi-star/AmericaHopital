@@ -4347,11 +4347,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "/Users/macbookair/Desktop/MedicalServicePlatform/MedicalServicePlatform.csproj",
+      "projectUniqueName": "/Users/macbookair/Desktop/MedicalServicePlatform-ui/MedicalServicePlatform.csproj",
       "projectName": "MedicalServicePlatform",
-      "projectPath": "/Users/macbookair/Desktop/MedicalServicePlatform/MedicalServicePlatform.csproj",
+      "projectPath": "/Users/macbookair/Desktop/MedicalServicePlatform-ui/MedicalServicePlatform.csproj",
       "packagesPath": "/Users/macbookair/.nuget/packages/",
-      "outputPath": "/Users/macbookair/Desktop/MedicalServicePlatform/obj/",
+      "outputPath": "/Users/macbookair/Desktop/MedicalServicePlatform-ui/obj/",
       "projectStyle": "PackageReference",
       "configFilePaths": [
         "/Users/macbookair/.nuget/NuGet/NuGet.Config"

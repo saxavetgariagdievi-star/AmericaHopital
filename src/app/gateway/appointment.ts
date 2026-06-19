@@ -19,9 +19,13 @@ export class AppointmentService
   {
     return this.api.delete(`${this.endpoint}/${id}`);
   }
-  create(data: any): Observable<ApiResponse<Appointment>>
+  create(data: any): Observable<ApiResponse<Appointment[]>>
   {
-    return this.api.post<ApiResponse<Appointment>>(this.endpoint, data);
+    return this.api.post<ApiResponse<Appointment[]>>(this.endpoint, data);
+  }
+  update(id: number, data: any)
+  {
+    return this.api.put(`${this.endpoint}/${id}`, data);
   }
 
 }

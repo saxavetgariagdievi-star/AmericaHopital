@@ -1,0 +1,19 @@
+<div class="verify-container">
+
+    <div class="verify-card">
+
+        <h2>Email Verification</h2>
+
+        <input [(ngModel)]="email" placeholder="Email" type="email" />
+
+        <input [(ngModel)]="code" placeholder="Code" />
+
+        <button (click)="verify()" [disabled]="loading">
+            {{ loading ? 'Checking...' : 'Verify' }}
+        </button>
+
+        <p>{{ message }}</p>
+
+    </div>
+
+</div>

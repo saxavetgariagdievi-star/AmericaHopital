@@ -1,13 +1,13 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Appointment } from './appointment';
+import { Diagnosis } from './diagnosis';
 
-describe('Appointment', () => {
-  let service: Appointment;
+describe('Diagnosis', () => {
+  let service: Diagnosis;
 
   beforeEach(() => {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Appointment);
+    service = TestBed.inject(Diagnosis);
   });
 
   it('should be created', () => {

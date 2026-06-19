@@ -1,4 +1,3 @@
-import { Appointment } from "./Appointment";
 import { Gender } from "./gender";
 
 export interface Patient
@@ -11,5 +10,6 @@ export interface Patient
     personNumber: number;
     birthDate: string;
     gender: Gender;
-    appointments: Appointment[];
+    appointments?: any[];
+    consultations?: any[];
 }

@@ -63,4 +63,31 @@ export class ToolService
     });
   }
 
+  getDoctorById(id: number)
+  {
+    return this.http.get(`${this.apiUrl}/doctor/${id}`);
+  }
+
+  createDoctor(data: any)
+  {
+    return this.http.post(`${this.apiUrl}/doctor`, data);
+  }
+
+  updateDoctor(id: number, data: any)
+  {
+    return this.http.put(`${this.apiUrl}/doctor/${id}`, data);
+  }
+
+  deleteDoctor(id: number)
+  {
+    return this.http.delete(`${this.apiUrl}/doctor/${id}`);
+  }
+  sendDoctorVerification(email: string)
+  {
+    return this.http.post(
+      `http://localhost:5031/api/Doctor/send-doctor-verification?email=${email}`,
+      {}
+    );
+  }
+
 }

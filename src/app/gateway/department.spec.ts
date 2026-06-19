@@ -1,16 +1,19 @@
 import { TestBed } from '@angular/core/testing';
 
-import { Department } from './department';
+import { DepartmentService } from './department';
 
-describe('Department', () => {
-  let service: Department;
+describe('Department', () =>
+{
+  let service: DepartmentService;
 
-  beforeEach(() => {
+  beforeEach(() =>
+  {
     TestBed.configureTestingModule({});
-    service = TestBed.inject(Department);
+    service = TestBed.inject(DepartmentService);
   });
 
-  it('should be created', () => {
+  it('should be created', () =>
+  {
     expect(service).toBeTruthy();
   });
 });

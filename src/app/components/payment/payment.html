@@ -72,6 +72,10 @@
                                 <i class="ri-dashboard-line"></i>
                                 Dashboard
                             </a>
+                            <a routerLink="/patient" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-wheelchair-line"></i>
+                                Patient
+                            </a>
                         </div>
                     </div>
                 </div>
@@ -191,6 +195,34 @@
             </p>
 
         </div>
+        <!-- EDIT PAYMENT -->
+        <div class="edit-box" *ngIf="selectedPaymentId">
+
+            <h4>Edit Payment</h4>
+
+            <label>Amount</label>
+            <input type="number" [(ngModel)]="editPayment.amount">
+
+            <label>Method</label>
+            <select [(ngModel)]="editPayment.method">
+                <option [value]="PaymentMethod.Cash">Cash</option>
+                <option [value]="PaymentMethod.Card">Card</option>
+                <option [value]="PaymentMethod.Online">Online</option>
+                <option [value]="PaymentMethod.Insurance">Insurance</option>
+            </select>
+
+            <label>Status</label>
+            <select [(ngModel)]="editPayment.status">
+                <option [value]="PaymentStatus.Pending">Pending</option>
+                <option [value]="PaymentStatus.Paid">Paid</option>
+                <option [value]="PaymentStatus.Failed">Failed</option>
+            </select>
+
+            <button (click)="updatePayment()">
+                Update Payment
+            </button>
+
+        </div>
 
         <!-- HISTORY -->
         <div class="history">
@@ -209,6 +241,20 @@
                     <span class="status" [class]="getStatusName(p.status).toLowerCase()">
                         {{ getStatusName(p.status) }}
                     </span>
+
+                    <!-- ================= ACTION BUTTONS ================= -->
+                    <div class="actions">
+
+                        <button class="edit-btn" (click)="getPaymentById(p.invoiceId)">
+                            Edit
+                        </button>
+
+                        <button class="delete-btn" (click)="deletePayment(p.invoiceId)">
+                            Delete
+                        </button>
+
+                    </div>
+
                 </div>
 
             </div>

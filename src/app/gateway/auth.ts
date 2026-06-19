@@ -34,10 +34,20 @@ export class AuthService
 
   // ======================
   // ME
-  // ======================
-  me(): Observable<ApiResponse<User>>
+  getMe(userId: number)
   {
-    return this.api.get<ApiResponse<User>>(`${this.endpoint}/me`);
+    return this.api.get(`auth/me?userId=${userId}`);
+  }
+  // ======================
+
+  // ======================
+  //verify ====
+  verifyCode(email: string, code: string)
+  {
+    return this.api.post(
+      `${this.endpoint}/verify-code`,
+      { email, code }
+    );
   }
 
   // ======================

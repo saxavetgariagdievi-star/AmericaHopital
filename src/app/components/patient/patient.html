@@ -1,0 +1,313 @@
+<header>
+    <div class="top-bar">
+
+        <!-- LOGO -->
+        <div class="logo">
+            <img src="assets/foto/logo/logo1.jpg" alt="logo">
+            <span>Medical Hospital</span>
+        </div>
+        <div class="burger" (click)="toggleMobileMenu()" [class.open]="mobileMenuOpen">
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <!-- NAVBAR -->
+        <nav class="navbar" [class.active]="mobileMenuOpen">
+
+            <a routerLink="/homes" routerLinkActive="active">
+                <i class="ri-home-9-line"></i>
+                Home
+            </a>
+
+
+            <!-- DROPDOWN -->
+            <div class="dropdown">
+
+                <!-- BUTTON -->
+                <span class="dropbtn" (click)="toggleMenu()">
+                    <i class="ri-stethoscope-line"></i>
+                    Our Medical Services
+                    @if (!menuOpen) {
+                    <i class="ri-arrow-down-s-line arrow-icon"></i>
+                    }
+                    @if (menuOpen) {
+                    <i class="ri-close-line arrow-icon"></i>
+                    }
+                </span>
+                <!-- MENU -->
+                @if (menuOpen) {
+                <div class="dropdown-menu">
+                    <div class="mega-content">
+                        <!-- COLUMN -->
+                        <div class="column">
+                            <h3>Doctors</h3>
+                            <a routerLink="/doctors" routerLinkActive="active" (click)="closeAllMenus()">
+
+                                <i class="ri-home-heart-line"></i>
+                                All Doctors
+                            </a>
+                            <a routerLink="/departments">
+                                <i class="ri-hospital-line"></i>
+                                Departments
+                            </a>
+                            <a routerLink="/labresults" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-flask-line"></i>
+                                LabResult
+                            </a>
+                            <a routerLink="/payments" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-hand-coin-line"></i>
+                                Payment
+                            </a>
+                        </div>
+
+                        <div class="column">
+                            <h3>Authentication</h3>
+
+                            <a routerLink="/login" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-login-box-line"></i>
+                                Login
+                            </a>
+
+                            <a routerLink="/register" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-user-add-line"></i>
+                                Register
+                            </a>
+
+                            <a routerLink="/dashboard" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-dashboard-line"></i>
+                                Dashboard
+                            </a>
+                            <a routerLink="/patient" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-wheelchair-line"></i>
+                                Patient
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                }
+            </div>
+            <a routerLink="/appointments" routerLinkActive="active" (click)="closeAllMenus()">
+                <i class="ri-calendar-check-line"></i>
+                Appointments
+            </a>
+            <a routerLink="/medicalRecords" routerLinkActive="active" (click)="closeAllMenus()">
+
+                <i class="ri-file-list-3-line"></i>
+                MedicalRecord
+            </a>
+            <a routerLink="/hospitalMengment" routerLinkActive="active" (click)="closeAllMenus()">
+                <i class="ri-building-2-line"></i>
+                Hospital Status</a>
+        </nav>
+
+        <!-- SOCIAL -->
+        <div class="social-icon">
+
+            <a href="https://www.facebook.com/AmericanHospitalTbilisi">
+                <i class="ri-facebook-circle-fill by-icon"></i>
+            </a>
+
+            <a href="https://www.instagram.com/americanhospitaltbilisi/">
+                <i class="ri-instagram-line by-icon"></i>
+            </a>
+
+            <a href="https://www.youtube.com/watch?v=ta01X5NMoHI">
+                <i class="ri-youtube-line by-icon"></i>
+            </a>
+
+            <a href="https://www.linkedin.com/company/american-hospital-tbilisi%E2%80%8E%E2%80%8E/">
+                <i class="ri-linkedin-box-line by-icon"></i>
+            </a>
+
+            <a href="https://www.tiktok.com/@aht_american_hospital?lang=en">
+                <i class="ri-tiktok-line by-icon"></i>
+            </a>
+
+        </div>
+
+    </div>
+</header>
+
+<div class="page">
+
+    <!-- TOP BAR -->
+    <div class="topbar">
+
+        <div>
+            <h1>Patient Management</h1>
+            <p>Hospital System Dashboard</p>
+        </div>
+
+        <button class="btn-primary" (click)="resetForm()">
+            + New Patient
+        </button>
+
+    </div>
+
+    <div class="layout">
+
+        <!-- FORM -->
+        <div class="card form-card">
+
+            <h2>
+                {{ patient.id > 0 ? 'Update Patient' : 'Create Patient' }}
+            </h2>
+
+            <div class="form-grid">
+
+                <input placeholder="First Name" [(ngModel)]="patient.firstName" />
+                <input placeholder="Last Name" [(ngModel)]="patient.lastName" />
+                <input placeholder="Phone" [(ngModel)]="patient.phone" />
+                <input placeholder="Image URL" [(ngModel)]="patient.imgUrl" />
+                <input type="number" placeholder="Person Number" [(ngModel)]="patient.personNumber" />
+                <input type="date" [(ngModel)]="patient.birthDate" />
+
+                <select [(ngModel)]="patient.gender">
+                    <option [ngValue]="Gender.Male">Male</option>
+                    <option [ngValue]="Gender.Female">Female</option>
+                    <option [ngValue]="Gender.Other">Other</option>
+                </select>
+
+            </div>
+
+            <button class="btn-success" (click)="savePatient()">
+                {{ patient.id > 0 ? 'Update' : 'Save' }}
+            </button>
+
+        </div>
+
+        <!-- TABLE -->
+        <div class="card table-card">
+
+            <h2>Patients</h2>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Patient</th>
+                            <th>Phone</th>
+                            <th>Person No</th>
+                            <th>Gender</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+
+                        <tr *ngFor="let p of patients">
+
+                            <td class="patient-info">
+                                <img [src]="p.imgUrl ? 'http://localhost:5031/' + p.imgUrl : 'assets/foto/logo/logo1.jpg'"
+                                    alt="Patient Image" />
+                                <div>
+                                    <strong>{{ p.firstName }} {{ p.lastName }}</strong>
+                                    <small>#{{ p.id }}</small>
+                                </div>
+                            </td>
+
+                            <td>{{ p.phone }}</td>
+                            <td>{{ p.personNumber }}</td>
+
+                            <td>
+                                {{ p.gender === Gender.Male ? 'Male' :
+                                p.gender === Gender.Female ? 'Female' : 'Other' }}
+                            </td>
+
+                            <td class="actions">
+
+                                <button class="btn-edit" (click)="editPatient(p)">
+                                    Edit
+                                </button>
+
+                                <button class="btn-delete" (click)="deletePatient(p.id)">
+                                    Delete
+                                </button>
+
+                            </td>
+
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<footer class="modern-footer">
+    <div class="footer-container">
+
+        <div class="footer-about">
+            <div class="footer-logo">
+                <img src="assets/foto/logo/logo1.jpg" alt="Medical Hospital Logo">
+                <h2>Medical Hospital</h2>
+            </div>
+            <p>
+                American Hospital Tbilisi is a multidisciplinary medical center
+                providing international-standard healthcare services with modern
+                technology and experienced doctors.
+            </p>
+            <div class="footer-social">
+                <a href="https://www.facebook.com/AmericanHospitalTbilisi"><i class="ri-facebook-circle-fill"></i></a>
+                <a href="https://www.instagram.com/americanhospitaltbilisi/"><i class="ri-instagram-line"></i></a>
+                <a href="https://www.youtube.com/watch?v=ta01X5NMoHI"><i class="ri-youtube-line"></i></a>
+                <a href="https://www.linkedin.com/company/american-hospital-tbilisi%E2%80%8E%E2%80%8E/"><i
+                        class="ri-linkedin-box-line"></i></a>
+                <a href="https://www.tiktok.com/@aht_american_hospital?lang=en"><i class="ri-tiktok-line"></i></a>
+            </div>
+        </div>
+
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a routerLink="/homes" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Home</a>
+            <a routerLink="/doctors" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Doctors</a>
+            <a routerLink="/departments" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Departments</a>
+            <a routerLink="/appointments" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i>
+                Appointment</a>
+            <a routerLink="/medicalRecords" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Medical
+                Records</a>
+            <a routerLink="/labresults" routerLinkActive="active">
+                <i class="ri-arrow-right-s-line"></i>
+                LabResult
+            </a>
+            <a routerLink="/payments" routerLinkActive="active">
+                <i class="ri-arrow-right-s-line"></i>
+                Payment
+            </a>
+        </div>
+
+        <div class="footer-links">
+            <h3>Our Services</h3>
+            <a href="#"><i class="ri-heart-pulse-line"></i> Cardiology</a>
+            <a href="#"><i class="ri-medicine-bottle-line"></i> Laboratory</a>
+            <a href="#"><i class="ri-hospital-line"></i> Surgery</a>
+            <a href="#"><i class="ri-mental-health-line"></i> Check-Up</a>
+            <a href="#"><i class="ri-capsule-line"></i> Emergency Care</a>
+        </div>
+
+        <div class="footer-contact">
+            <h3>Contact Us</h3>
+            <p><i class="ri-map-pin-line"></i> Tbilisi, Georgia</p>
+            <p><i class="ri-phone-line"></i> +995 555 000 000</p>
+            <p><i class="ri-mail-line"></i> info@medicalhospital.com</p>
+            <p><i class="ri-time-line"></i> 24/7 Emergency Service</p>
+        </div>
+
+        <div class="footer-content">
+            <h3>Hospitals</h3>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Medical Hospital. All Rights Reserved.</p>
+    </div>
+</footer>

@@ -1,20 +1,20 @@
 import { CommonModule } from '@angular/common';
-import { Component, OnInit, Renderer2 } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
-import { FormGroup, FormControl, Validators, ReactiveFormsModule } from '@angular/forms';
 
 import { AppointmentService } from '../../gateway/appointment';
 import { ApiResponse } from '../../models/api-response';
 import { AppointmentStatus } from '../../models/appointment-status.enum';
+import { FormsModule } from '@angular/forms';
 
 @Component({
   selector: 'app-appointment',
   standalone: true,
   imports: [
     CommonModule,
+    FormsModule,
     RouterLink,
-    RouterLinkActive,
-    ReactiveFormsModule
+    RouterLinkActive
   ],
   templateUrl: './appointment.html',
   styleUrl: './appointment.css',
@@ -22,29 +22,28 @@ import { AppointmentStatus } from '../../models/appointment-status.enum';
 export class AppointmentComponent implements OnInit
 {
 
+  // ================= DATA =================
   appointments: any[] = [];
 
+  // ================= UI =================
   menuOpen = false;
   mobileMenuOpen = false;
   isModalOpen = false;
 
   appointmentStatus = AppointmentStatus;
 
-  // ================= FORM =================
-  appointmentForm = new FormGroup({
-    patientId: new FormControl(0, Validators.required),
-    doctorId: new FormControl(0, Validators.required),
-    status: new FormControl(AppointmentStatus.Pending),
-    appointmentDate: new FormControl(new Date().toISOString(), Validators.required),
-    startTime: new FormControl('', Validators.required),
-    endTime: new FormControl('', Validators.required),
-    dateTime: new FormControl(new Date().toISOString())
-  });
+  selectedAppointmentId: number | null = null;
 
-  constructor(
-    private appointmentService: AppointmentService,
-    private renderer: Renderer2
-  ) { }
+  // ================= SIMPLE STATE (NO FORM GROUP) =================
+  patientId = 0;
+  doctorId = 0;
+  status = AppointmentStatus.Pending;
+
+  appointmentDate = '';
+  startTime = '';
+  endTime = '';
+
+  constructor(private appointmentService: AppointmentService) { }
 
   ngOnInit(): void
   {
@@ -72,7 +71,7 @@ export class AppointmentComponent implements OnInit
     });
   }
 
-  // ================= CREATE (MODAL) =================
+  // ================= OPEN MODAL =================
   openModal()
   {
     this.isModalOpen = true;
@@ -83,26 +82,85 @@ export class AppointmentComponent implements OnInit
   {
     this.isModalOpen = false;
     document.body.style.overflow = "auto";
-    this.appointmentForm.reset();
+    this.clear();
   }
 
+  // ================= SUBMIT (CREATE + UPDATE) =================
   submit()
   {
-    if (this.appointmentForm.invalid) return;
 
-    const data = this.appointmentForm.value;
+    const dto = {
+      patientId: Number(this.patientId),
+      doctorId: Number(this.doctorId),
+      status: Number(this.status),
 
-    this.appointmentService.create(data).subscribe({
-      next: () =>
-      {
-        this.getAll();
-        this.closeModal();
-      },
-      error: err => console.log(err)
-    });
+      appointmentDate: this.appointmentDate
+        ? new Date(this.appointmentDate + 'T00:00:00').toISOString()
+        : null,
+
+      startTime: this.startTime ? this.startTime + ":00" : "00:00:00",
+      endTime: this.endTime ? this.endTime + ":00" : "00:00:00"
+    };
+
+    console.log("FINAL DTO:", dto);
+
+    if (this.selectedAppointmentId)
+    {
+
+      this.appointmentService.update(this.selectedAppointmentId, dto)
+        .subscribe({
+          next: () => this.getAll(),
+          error: err => console.log("UPDATE ERROR:", err.error)
+        });
+
+    } else
+    {
+
+      this.appointmentService.create(dto)
+        .subscribe({
+          next: () =>
+          {
+            this.getAll();
+            this.closeModal();
+            this.clear();
+          },
+          error: err => console.log("CREATE ERROR:", err.error)
+        });
+
+    }
   }
 
-  // ================= STATUS =================
+  // ================= EDIT =================
+  edit(appointment: any)
+  {
+    this.openModal();
+
+    this.selectedAppointmentId = appointment.id;
+
+    this.patientId = appointment.patientId;
+    this.doctorId = appointment.doctorId;
+    this.status = appointment.status;
+
+    this.appointmentDate = appointment.appointmentDate?.split('T')[0];
+    this.startTime = appointment.startTime;
+    this.endTime = appointment.endTime;
+  }
+
+  // ================= CLEAR =================
+  clear()
+  {
+    this.patientId = 0;
+    this.doctorId = 0;
+    this.status = AppointmentStatus.Pending;
+
+    this.appointmentDate = '';
+    this.startTime = '';
+    this.endTime = '';
+
+    this.selectedAppointmentId = null;
+  }
+
+  // ================= STATUS TEXT =================
   getStatusText(status: AppointmentStatus): string
   {
     switch (status)
@@ -117,6 +175,19 @@ export class AppointmentComponent implements OnInit
         return 'Completed';
       default:
         return 'Unknown';
+    }
+  }
+
+  // ================= STATUS CLASS =================
+  getStatusClass(status: AppointmentStatus)
+  {
+    switch (status)
+    {
+      case AppointmentStatus.Pending: return 'pending';
+      case AppointmentStatus.Approved: return 'approved';
+      case AppointmentStatus.Cancelled: return 'cancelled';
+      case AppointmentStatus.Completed: return 'completed';
+      default: return '';
     }
   }
 

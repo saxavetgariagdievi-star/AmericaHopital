@@ -1,0 +1,100 @@
+<div class="container">
+
+    <div class="loading" *ngIf="loading">
+        Loading prescriptions...
+    </div>
+
+    <div class="card filter-box">
+        <input type="number" placeholder="Patient ID ilə axtar..." [(ngModel)]="selectedPatientId" />
+        <div class="filter-buttons">
+            <button class="btn-filter" (click)="getByPatientId()">Filter</button>
+            <button class="btn-reset" (click)="getAll()">Reset</button>
+        </div>
+    </div>
+
+    <div class="card form-box">
+        <h2>{{ id ? 'Update Prescription' : 'Create Prescription' }}</h2>
+
+        <div class="grid-form">
+            <div class="form-group">
+                <input [(ngModel)]="description" placeholder="Description" />
+            </div>
+            <div class="form-group">
+                <input [(ngModel)]="medicationName" placeholder="Medication Name" />
+            </div>
+            <div class="form-group">
+                <input [(ngModel)]="dosage" placeholder="Dosage" />
+            </div>
+            <div class="form-group">
+                <input [(ngModel)]="instructions" placeholder="Instructions" />
+            </div>
+
+            <div class="form-group">
+                <input type="number" [(ngModel)]="durationDays" placeholder="Duration Days" />
+            </div>
+            <div class="form-group">
+                <input type="number" [(ngModel)]="quantity" placeholder="Quantity" />
+            </div>
+            <div class="form-group">
+                <input type="number" [(ngModel)]="refillsAllowed" placeholder="Refills Allowed" />
+            </div>
+            <div class="form-group">
+                <select [(ngModel)]="status">
+                    <option value="Active">Active</option>
+                    <option value="Completed">Completed</option>
+                    <option value="Cancelled">Cancelled</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="number" [(ngModel)]="medicalRecordId" placeholder="Medical Record ID" />
+            </div>
+            <div class="form-group">
+                <input type="number" [(ngModel)]="doctorId" placeholder="Doctor ID" />
+            </div>
+        </div>
+
+        <div class="buttons-row">
+            <button class="btn-action create" *ngIf="!id" (click)="create()">Create</button>
+            <button class="btn-action update" *ngIf="id" (click)="update()">Update</button>
+            <button class="btn-action clear" (click)="reset()">Clear</button>
+        </div>
+    </div>
+
+    <div class="card table-box">
+        <h3>Prescriptions</h3>
+        <div class="table-responsive">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Medication</th>
+                        <th>Dosage</th>
+                        <th>Status</th>
+                        <th>Duration</th>
+                        <th>Doctor</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let p of prescriptions">
+                        <td>{{ p.id }}</td>
+                        <td>{{ p.medicationName }}</td>
+                        <td>{{ p.dosage }}</td>
+                        <td>
+                            <span class="status-badge" [ngClass]="p.status.toLowerCase()">
+                                {{ p.status }}
+                            </span>
+                        </td>
+                        <td>{{ p.durationDays }} days</td>
+                        <td>{{ p.doctorId }}</td>
+                        <td class="actions">
+                            <button class="btn-table edit" (click)="edit(p)">Edit</button>
+                            <button class="btn-table delete" (click)="delete(p.id!)">Delete</button>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+</div>

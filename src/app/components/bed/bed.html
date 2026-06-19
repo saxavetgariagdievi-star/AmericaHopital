@@ -1,0 +1,85 @@
+<div class="container">
+
+    <!-- ================= LOADING ================= -->
+    <div class="loading" *ngIf="loading">
+        Loading beds...
+    </div>
+
+    <!-- ================= FORM ================= -->
+    <div class="card form-box">
+
+        <h2>{{ id ? 'Update Bed' : 'Create Bed' }}</h2>
+
+        <input type="text" placeholder="Bed Number" [(ngModel)]="bedNumber" />
+
+        <input type="number" placeholder="Room ID" [(ngModel)]="roomId" />
+
+        <input type="number" placeholder="Patient ID (optional)" [(ngModel)]="patientId" />
+
+        <label class="checkbox">
+            <input type="checkbox" [(ngModel)]="isOccupied" />
+            Is Occupied
+        </label>
+
+        <button (click)="submit()">
+            {{ id ? 'Update' : 'Create' }}
+        </button>
+
+        <button class="secondary" (click)="clear()">Clear</button>
+
+    </div>
+
+    <!-- ================= TABLE ================= -->
+    <div class="card table-box">
+
+        <h2>Bed List</h2>
+
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Bed</th>
+                    <th>Room</th>
+                    <th>Patient</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let bed of beds">
+
+                    <td>{{ bed.id }}</td>
+                    <td>{{ bed.bedNumber }}</td>
+                    <td>{{ bed.roomId }}</td>
+                    <td>{{ bed.patientId ?? '-' }}</td>
+
+                    <td>
+                        <span [class]="bed.isOccupied ? 'status occupied' : 'status free'">
+                            {{ bed.isOccupied ? 'Occupied' : 'Free' }}
+                        </span>
+                    </td>
+
+                    <td class="actions">
+
+                        <button (click)="edit(bed)">Edit</button>
+
+                        <button class="danger" (click)="delete(bed.id)">Delete</button>
+
+                        <button class="warn" (click)="occupy(bed.id, patientId!)" [disabled]="bed.isOccupied">
+                            Occupy
+                        </button>
+
+                        <button class="secondary" (click)="release(bed.id)" [disabled]="!bed.isOccupied">
+                            Release
+                        </button>
+
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+</div>

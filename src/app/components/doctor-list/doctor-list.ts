@@ -20,10 +20,14 @@ export class DoctorListComponent implements OnInit
   doctors: Doctor[] = [];          // Ekranda gösterilen (filtlernmiş/aranmış) list
   allDoctors: Doctor[] = [];       // API'den gelen değişmeyen tam liste
   departments: Department[] = [];
-
+  verifyingEmail = '';
+  verifiedEmail: string = '';
+  doctorLoadingId: string = '';
   menuOpen = false;
   searchText: string = '';
   loading: boolean = false;
+  successMessage: string = '';
+  errorMessage: string = '';
 
   selectedDepartmentId: number | null = null;
   isDropdownOpen: boolean = false;
@@ -181,5 +185,33 @@ export class DoctorListComponent implements OnInit
       'auto'
     );
   }
+
+  sendVerification(email: string): void
+  {
+    if (!email) return;
+
+    this.doctorLoadingId = email;
+
+    this.toolsService.sendDoctorVerification(email).subscribe({
+      next: (res: any) =>
+      {
+        console.log('Verification sent:', res);
+
+        // 👇 EMAIL BURADAN GƏLİR
+        this.verifiedEmail = res?.data?.email;
+
+        this.doctorLoadingId = '';
+      },
+      error: (err: any) =>
+      {
+        console.error('Verification error:', err);
+
+        this.verifiedEmail = '';
+        this.doctorLoadingId = '';
+      }
+    });
+  }
+
+
 
 }

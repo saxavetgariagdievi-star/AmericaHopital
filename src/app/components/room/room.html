@@ -1,0 +1,85 @@
+<div class="container">
+
+    <!-- ================= LOADING ================= -->
+    <div class="loading" *ngIf="loading">
+        Loading rooms...
+    </div>
+
+    <!-- ================= FORM ================= -->
+    <div class="card form-box">
+
+        <h2>{{ id ? 'Update Room' : 'Create Room' }}</h2>
+
+        <input type="text" placeholder="Room Name" [(ngModel)]="name" />
+
+        <input type="number" placeholder="Room Number" [(ngModel)]="roomNumber" />
+
+        <input type="number" placeholder="Capacity" [(ngModel)]="capacity" />
+
+        <select [(ngModel)]="status">
+            <option [ngValue]="RoomStatus.Available">Available</option>
+            <option [ngValue]="RoomStatus.Full">Full</option>
+            <option [ngValue]="RoomStatus.UnderMaintenance">Under Maintenance</option>
+            <option [ngValue]="RoomStatus.Cleaning">Cleaning</option>
+            <option [ngValue]="RoomStatus.Closed">Closed</option>
+            <option [ngValue]="RoomStatus.Occupied">Occupied</option>
+        </select>
+
+        <button (click)="submit()">
+            {{ id ? 'Update' : 'Create' }}
+        </button>
+
+        <button class="secondary" (click)="clear()">Clear</button>
+
+    </div>
+
+    <!-- ================= TABLE ================= -->
+    <div class="card table-box">
+
+        <h2>Room List</h2>
+
+        <table>
+
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Room #</th>
+                    <th>Capacity</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                <tr *ngFor="let room of rooms">
+
+                    <td>{{ room.id }}</td>
+                    <td>{{ room.name }}</td>
+                    <td>{{ room.roomNumber }}</td>
+                    <td>{{ room.capacity }}</td>
+
+                    <td>
+                        <span class="status" [class]="getStatusClass(room.status)">
+                            {{ getStatusText(room.status) }}
+                        </span>
+                    </td>
+
+                    <td class="actions">
+
+                        <button (click)="edit(room)">Edit</button>
+
+                        <button class="danger" (click)="delete(room.id)">
+                            Delete
+                        </button>
+
+                    </td>
+
+                </tr>
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>

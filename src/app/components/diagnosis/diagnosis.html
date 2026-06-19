@@ -1,0 +1,69 @@
+<div *ngIf="loading" class="loader-overlay">
+    <div class="spinner">Əməliyyat icra olunur, gözləyin...</div>
+</div>
+
+<div class="container animate-fade-in">
+    <header class="header">
+        <h2>{{ diagnosisId > 0 ? 'Diaqnozu Yenilə (PUT)' : 'Yeni Diaqnoz Əlavə Et (POST)' }}</h2>
+        <p class="subtitle">Tibbi Sənəd ID: <strong>#{{ medicalRecordId }}</strong></p>
+    </header>
+
+    <form #diagnosisForm="ngForm" (ngSubmit)="saveDiagnosis()" class="medical-form">
+
+        <div class="form-group">
+            <label for="title">Diaqnoz Başlığı: <span class="required">*</span></label>
+            <input type="text" id="title" name="title" [(ngModel)]="title" required
+                placeholder="Məsələn: Kəskin respirator virus infeksiyası" class="form-control" />
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="icD10Code">ICD-10 Kodu: <span class="required">*</span></label>
+                <input type="text" id="icD10Code" name="icD10Code" [(ngModel)]="icD10Code" required
+                    placeholder="Məsələn: B34.9" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label for="doctorId">Həkim ID: <span class="required">*</span></label>
+                <input type="number" id="doctorId" name="doctorId" [(ngModel)]="doctorId" required
+                    placeholder="Bazada olan real Həkim ID daxil edin" class="form-control" />
+            </div>
+        </div>
+
+        <hr class="separator" />
+
+        <div class="form-group">
+            <label for="symptoms">Müşahidə Olunan Simptomlar:</label>
+            <textarea id="symptoms" name="symptoms" [(ngModel)]="symptoms"
+                placeholder="Xəstənin cari simptomlarını qeyd edin..." rows="3" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="description">Xəstəlik Təsviri (Description):</label>
+            <textarea id="description" name="description" [(ngModel)]="description"
+                placeholder="Diaqnozun patoloji təsviri..." rows="3" class="form-control"></textarea>
+        </div>
+
+        <div class="form-group">
+            <label for="notes">Xüsusi Qeydlər və Tövsiyələr:</label>
+            <textarea id="notes" name="notes" [(ngModel)]="notes" placeholder="Müalicə protokolu, dərman qeydləri..."
+                rows="4" class="form-control"></textarea>
+        </div>
+
+        <div class="form-actions">
+            <button type="button" class="btn-delete" (click)="deleteDiagnosis()" *ngIf="diagnosisId > 0"
+                [disabled]="loading">
+                Diaqnozu Sil (DELETE)
+            </button>
+
+            <div class="right-actions">
+
+                <button type="submit" class="btn-save" [disabled]="diagnosisForm.invalid || loading">
+                    {{ (diagnosisId || 0) > 0 ? 'Yenilə (PUT)' : 'Saxla (POST)' }}
+                </button>
+
+            </div>
+        </div>
+
+    </form>
+</div>

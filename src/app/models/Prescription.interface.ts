@@ -1,6 +1,6 @@
 export interface Prescription
 {
-    id: number;
+    id?: number;
     description: string;
     medicationName: string;
     dosage: string;
@@ -8,5 +8,7 @@ export interface Prescription
     instructions: string;
     quantity: number;
     refillsAllowed: number;
+    status: string;
     medicalRecordId: number;
+    doctorId: number;
 }

@@ -1,0 +1,133 @@
+.container {
+  max-width: 1100px;
+  margin: 30px auto;
+  padding: 20px;
+  font-family: Arial, sans-serif;
+  background: #f7f9fc;
+}
+
+/* ================= CARD ================= */
+.card {
+  background: #fff;
+  padding: 20px;
+  border-radius: 14px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+}
+
+/* ================= FORM ================= */
+.form-box input {
+  width: 100%;
+  padding: 12px;
+  margin: 10px 0;
+  border: 1px solid #e0e0e0;
+  border-radius: 10px;
+  outline: none;
+  transition: 0.2s;
+  font-size: 14px;
+}
+
+.form-box input:focus {
+  border-color: #2d6cdf;
+  box-shadow: 0 0 0 2px rgba(45,108,223,0.1);
+}
+
+/* ================= CHECKBOX ================= */
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 10px 0;
+  font-size: 14px;
+}
+
+/* ================= BUTTONS ================= */
+button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  background: #2d6cdf;
+  color: white;
+  font-weight: 500;
+  transition: 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: #6c757d;
+}
+
+button.danger {
+  background: #dc3545;
+}
+
+button.warn {
+  background: #f39c12;
+}
+
+/* ================= TABLE ================= */
+.table-box table {
+  width: 100%;
+  border-collapse: collapse;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.table-box th {
+  background: #2d6cdf;
+  color: white;
+  padding: 12px;
+  font-size: 14px;
+}
+
+.table-box td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  text-align: center;
+  font-size: 14px;
+}
+
+.table-box tr:hover {
+  background: #f2f6ff;
+}
+
+/* ================= STATUS ================= */
+.status {
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  color: white;
+  display: inline-block;
+}
+
+/* Free bed */
+.free {
+  background: #28a745;
+}
+
+/* Occupied bed */
+.occupied {
+  background: #dc3545;
+}
+
+/* ================= ACTION BUTTONS ================= */
+.actions button {
+  margin: 3px;
+  padding: 8px 12px;
+  font-size: 13px;
+}
+
+/* ================= LOADING ================= */
+.loading {
+  text-align: center;
+  font-size: 18px;
+  padding: 20px;
+  color: #2d6cdf;
+  font-weight: 500;
+}

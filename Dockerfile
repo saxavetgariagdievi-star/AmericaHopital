@@ -1,40 +1,41 @@
-<<<<<<< HEAD
-# Build stage
-FROM node:20 AS build
-WORKDIR /app
+# =========================
+# FRONTEND BUILD (Angular)
+# =========================
+FROM node:20 AS frontend-build
+WORKDIR /frontend
 
-COPY package*.json ./
+COPY MedicalServicePlatform-ui/package*.json ./
 RUN npm install
 
-COPY . .
+COPY MedicalServicePlatform-ui/ .
 RUN npm run build --configuration production
 
 
-# Serve stage
-FROM nginx:alpine
-
-COPY --from=build /app/dist/ /usr/share/nginx/html
-COPY nginx.conf /etc/nginx/conf.d/default.conf
-
-EXPOSE 80
-CMD ["nginx", "-g", "daemon off;"]
-
-
-=======
-FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS base
-WORKDIR /app
-EXPOSE 80
-
-FROM mcr.microsoft.com/dotnet/sdk:8.0 AS build
+# =========================
+# BACKEND BUILD (.NET)
+# =========================
+FROM mcr.microsoft.com/dotnet/sdk:8.0 AS backend-build
 WORKDIR /src
 
-COPY . .
-RUN dotnet restore
-RUN dotnet publish -c Release -o /out
+COPY MedicalServicePlatform/*.csproj ./MedicalServicePlatform/
+RUN dotnet restore MedicalServicePlatform/MedicalServicePlatform.csproj
 
-FROM base AS final
+COPY MedicalServicePlatform/ ./MedicalServicePlatform/
+RUN dotnet publish MedicalServicePlatform/MedicalServicePlatform.csproj -c Release -o /out
+
+
+# =========================
+# FINAL RUNTIME
+# =========================
+FROM mcr.microsoft.com/dotnet/aspnet:8.0 AS final
 WORKDIR /app
-COPY --from=build /out .
+
+# backend
+COPY --from=backend-build /out .
+
+# frontend (serve via backend or static folder)
+COPY --from=frontend-build /frontend/dist/ /app/wwwroot
+
+EXPOSE 80
 
 ENTRYPOINT ["dotnet", "MedicalServicePlatform.dll"]
->>>>>>> 2e7466a949f1002b8b2bf11030437429cb538391

@@ -19,6 +19,7 @@
                 Home
             </a>
 
+
             <!-- DROPDOWN -->
             <div class="dropdown">
 
@@ -45,7 +46,7 @@
                                 <i class="ri-home-heart-line"></i>
                                 All Doctors
                             </a>
-                            <a routerLink="/departments" routerLinkActive="active" (click)="closeAllMenus()">
+                            <a routerLink="/departments">
                                 <i class="ri-hospital-line"></i>
                                 Departments
                             </a>
@@ -59,7 +60,6 @@
                             </a>
                         </div>
 
-                        <!---Colum 2-->
                         <div class="column">
                             <h3>Authentication</h3>
 
@@ -77,16 +77,20 @@
                                 <i class="ri-dashboard-line"></i>
                                 Dashboard
                             </a>
+                            <a routerLink="/patient" routerLinkActive="active" (click)="closeAllMenus()">
+                                <i class="ri-wheelchair-line"></i>
+                                Patient
+                            </a>
                         </div>
                     </div>
                 </div>
                 }
             </div>
-            <a routerLink="/appointments" routerLinkActive="active">
+            <a routerLink="/appointments" routerLinkActive="active" (click)="closeAllMenus()">
                 <i class="ri-calendar-check-line"></i>
                 Appointments
             </a>
-            <a routerLink="/medicalRecords" routerLinkActive="active">
+            <a routerLink="/medicalRecords" routerLinkActive="active" (click)="closeAllMenus()">
 
                 <i class="ri-file-list-3-line"></i>
                 MedicalRecord
@@ -94,8 +98,8 @@
             <a routerLink="/hospitalMengment" routerLinkActive="active" (click)="closeAllMenus()">
                 <i class="ri-building-2-line"></i>
                 Hospital Status</a>
-
             <input type="text" placeholder="Search medical records..." #searchInput (input)="search(searchInput.value)">
+
         </nav>
 
         <!-- SOCIAL -->
@@ -125,75 +129,104 @@
 
     </div>
 </header>
-<div class="records-container">
 
-    @for(record of records; track record.id)
-    {
-    <div class="medical-record-card">
 
-        <!-- IMAGE -->
-        <div class="record-image">
-            <img [src]="'http://localhost:5031/' + record.imageUrl" alt="Medical Record">
+<!----------------Mediac bolum---------------------->
+<div *ngIf="loading" class="loader-overlay">
+    <div class="spinner">Məlumatlar işlənilir...</div>
+</div>
+
+<div class="container animate-fade-in">
+    <h2 class="form-title">{{ medicalRecordId ? 'Tibbi Sənədi Redaktə Et' : 'Yeni Tibbi Sənəd Yarat' }}</h2>
+    <form #recordForm="ngForm" (ngSubmit)="saveAll()" class="medical-form">
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="patientId">Xəstə (Patient) ID: <span class="required">*</span></label>
+                <input type="number" id="patientId" name="patientId" [(ngModel)]="patientId" required
+                    placeholder="Məsələn: 23" class="form-control" />
+            </div>
+
+            <div class="form-group">
+                <label for="doctorId">Həkim (Doctor) ID: <span class="required">*</span></label>
+                <input type="number" id="doctorId" name="doctorId" [(ngModel)]="doctorId" required
+                    placeholder="Məsələn: 5" class="form-control" />
+            </div>
         </div>
 
-        <!-- CONTENT -->
-        <div class="record-content">
+        <hr class="separator" />
 
-            <!-- TOP -->
-            <div class="record-header">
+        <div class="form-group">
+            <label for="symptoms">Simptomlar:</label>
+            <textarea id="symptoms" name="symptoms" [(ngModel)]="symptoms"
+                placeholder="Xəstənin şikayətlərini qeyd edin..." rows="3" class="form-control"></textarea>
+        </div>
 
-                <div>
-                    <h3>{{ record.patientName }}</h3>
-                    <span class="record-date">
-                        {{ record.visitDate | date:'dd MMM yyyy' }}
-                    </span>
-                </div>
+        <div class="form-group">
+            <label for="diagnosis">Diaqnoz:</label>
+            <input type="text" id="diagnosis" name="diagnosis" [(ngModel)]="diagnosis"
+                placeholder="Yekun diaqnozu yazın" class="form-control" />
+        </div>
 
-                <span class="status-badge">
-                    {{ record.status }}
-                </span>
+        <div class="form-group">
+            <label for="notes">Əlavə Qeydlər:</label>
+            <textarea id="notes" name="notes" [(ngModel)]="notes" placeholder="Müalicə planı, dərmanlar və s..."
+                rows="4" class="form-control"></textarea>
+        </div>
 
+        <div class="form-group">
+            <label for="imageUrl">Rentgen / Analiz Şəklinin URL-i:</label>
+            <input type="text" id="imageUrl" name="imageUrl" [(ngModel)]="imageUrl"
+                placeholder="Məsələn: images/doctors/neurology/patient/Pat.jpg" class="form-control" />
+        </div>
+
+        <div class="image-preview-container">
+            <label class="preview-label">Cari Sənəd / Həkim Şəkli:</label>
+            <div class="record-image">
+                <img [src]="imageUrl ? 'http://localhost:5031/' + imageUrl : 'assets/foto/logo/logo1.jpg'"
+                    alt="Medical Record">
             </div>
+        </div>
 
-            <!-- INFO -->
-            <div class="record-info">
+        <div class="form-actions">
+            <button type="button" class="btn-delete" (click)="deleteRecord()" *ngIf="medicalRecordId"
+                [disabled]="loading">
+                Sənədi Bazadan Sil
+            </button>
 
-                <div class="info-item">
-                    <i class="ri-heart-pulse-line"></i>
-
-                    <div>
-                        <small>Diagnosis</small>
-                        <p>{{ record.diagnosis }}</p>
-                    </div>
-                </div>
-
-                <div class="info-item">
-                    <i class="ri-capsule-line"></i>
-
-                    <div>
-                        <small>Symptoms</small>
-                        <p>{{ record.symptoms }}</p>
-                    </div>
-                </div>
-
-            </div>
-
-            <!-- BUTTON -->
-            <div class="record-footer">
-
-                <a href="#" class="details-btn">
-                    <i class="ri-eye-line"></i>
-                    View Details
+            <div class="right-actions">
+                <a [routerLink]="['/dashboard']" [queryParams]="{ patientId: patientId }" class="btn-cancel">
+                    İmtina Et
                 </a>
 
-            </div>
+                <button type="submit" class="btn-save" [disabled]="!recordForm.form.valid || loading">
+                    {{ medicalRecordId ? 'Dəyişiklikləri Yenilə (PUT)' : 'Məlumatı Bazaya Yaz (POST)' }}
+                </button>
 
+                <div class="nav-buttons">
+                    <button type="button" class="btn-menu" (click)="toggleMenu()">Menyu</button>
+                </div>
+            </div>
         </div>
 
-    </div>
-    }
-
+    </form>
 </div>
+
+<div *ngIf="menuOpen" class="dropdown-menu" (click)="closeAllMenus()">
+    <ul>
+        <li>
+            <a [routerLink]="['/diagnosis']" [queryParams]="{ patientId: patientId }">
+                Xəstə Dashboard-u (Diaqnoz)
+            </a>
+        </li>
+        <li>
+            <a routerLink="/medical-records-list">
+                Bütün Tibbi Sənədlər
+            </a>
+        </li>
+    </ul>
+</div>
+<!-------------------Medical Sonu------------------>
 <footer class="modern-footer">
     <div class="footer-container">
 
@@ -221,10 +254,12 @@
             <h3>Quick Links</h3>
             <a routerLink="/homes" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Home</a>
             <a routerLink="/doctors" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Doctors</a>
-            <a routerLink="/departments" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Departments</a>
+            <a routerLink="/departments" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i>
+                Departments</a>
             <a routerLink="/appointments" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i>
                 Appointment</a>
-            <a routerLink="/medicalRecords" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i> Medical
+            <a routerLink="/medicalRecords" routerLinkActive="active"><i class="ri-arrow-right-s-line"></i>
+                Medical
                 Records</a>
             <a routerLink="/labresults" routerLinkActive="active">
                 <i class="ri-arrow-right-s-line"></i>
