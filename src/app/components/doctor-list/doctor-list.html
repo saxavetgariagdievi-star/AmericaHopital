@@ -146,8 +146,9 @@
     @for (item of doctors; track item.id) {
     <div class="card doctor-card">
 
-        <img [src]="item.imgUrl ? 'http://localhost:5031/' + item.imgUrl : 'assets/foto/logo/logo1.jpg'"
-            alt="Doctor Image" class="doctor-img">
+        <img [src]="item.imgUrl
+        ? 'http://localhost:5031/' + item.imgUrl
+        : 'assets/foto/logo/logo1.jpg'" alt="Doctor Image" class="doctor-img">
 
         <div class="card-body">
 

@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("MedicalServicePlatform")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+bee6365ded1030c11c4ff9f8f4d9cb4a94136610")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+184623ad38d897c901ef9cafa96eb6e92daad03c")]
 [assembly: System.Reflection.AssemblyProductAttribute("MedicalServicePlatform")]
 [assembly: System.Reflection.AssemblyTitleAttribute("MedicalServicePlatform")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

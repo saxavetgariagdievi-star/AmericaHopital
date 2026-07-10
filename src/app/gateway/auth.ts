@@ -5,6 +5,7 @@ import { RegisterUserDto } from '../models/register.interface';
 import { ApiResponse } from '../models/api-response';
 import { LoginUserDto } from '../models/auth.model';
 import { User } from '../models/user.model';
+import { SendVerificationResponseDto, VerifyCodeDto } from '../models/verification.model';
 
 @Injectable({
   providedIn: 'root'
@@ -34,19 +35,27 @@ export class AuthService
 
   // ======================
   // ME
-  getMe(userId: number)
+  getMe(): Observable<ApiResponse<User>>
   {
-    return this.api.get(`auth/me?userId=${userId}`);
+    // İnterceptor tokeni avtomatik Header-ə qoyduğu üçün bura URL-dən userId-ni sildik
+    return this.api.get<ApiResponse<User>>(`${this.endpoint}/me`);
   }
   // ======================
 
   // ======================
-  //verify ====
-  verifyCode(email: string, code: string)
+  //verify ===========
+  verifyCode(dto: VerifyCodeDto): Observable<ApiResponse<any>>
   {
-    return this.api.post(
-      `${this.endpoint}/verify-code`,
-      { email, code }
+    return this.api.post(`${this.endpoint}/verify-code`, dto);
+  }
+
+  //Verfy2==================
+  sendVerification(email: string): Observable<ApiResponse<SendVerificationResponseDto>>
+  {
+    const encodedEmail = encodeURIComponent(email);
+    return this.api.post<ApiResponse<SendVerificationResponseDto>>(
+      `${this.endpoint}/send-verification?email=${encodedEmail}`,
+      {}
     );
   }
 
@@ -66,6 +75,7 @@ export class AuthService
   logout()
   {
     localStorage.removeItem('token');
+    localStorage.removeItem('role');
   }
   isLoggedIn(): boolean
   {

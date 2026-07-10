@@ -10,6 +10,7 @@ export interface Patient
     personNumber: number;
     birthDate: string;
     gender: Gender;
+    userId?: number;
     appointments?: any[];
     consultations?: any[];
 }

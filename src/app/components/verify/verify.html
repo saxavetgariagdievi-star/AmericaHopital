@@ -4,15 +4,20 @@
 
         <h2>Email Verification</h2>
 
-        <input [(ngModel)]="email" placeholder="Email" type="email" />
+        <p class="email">{{ email }}</p>
 
-        <input [(ngModel)]="code" placeholder="Code" />
-
-        <button (click)="verify()" [disabled]="loading">
-            {{ loading ? 'Checking...' : 'Verify' }}
+        <button (click)="sendCode()" class="resend">
+            Resend Code
         </button>
 
-        <p>{{ message }}</p>
+        <input type="text" maxlength="6" placeholder="Enter code" [(ngModel)]="code" />
+
+        <button (click)="verifyCode()" class="verify-btn">
+            Verify
+        </button>
+
+        <p class="error">{{ errorMessage }}</p>
+        <p class="success">{{ successMessage }}</p>
 
     </div>
 

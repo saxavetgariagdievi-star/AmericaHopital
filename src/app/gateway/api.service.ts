@@ -28,6 +28,13 @@ export class ApiService
     {
         return this.http.delete<T>(`${this.baseUrl}/${url}`);
     }
+    patch<T>(endpoint: string, data: any): Observable<T>
+    {
+        return this.http.patch<T>(
+            `${this.baseUrl}/${endpoint}`,
+            data
+        );
+    }
     getAllDoctor()
     {
         return this.http.get("http://localhost:5031/api/Doctor");

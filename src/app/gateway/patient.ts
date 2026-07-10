@@ -1,46 +1,50 @@
 import { Injectable } from '@angular/core';
-import { ApiService } from './api.service';
+import { ApiService } from './api.service'; // Öz ApiService yolunu yaz
 import { Observable } from 'rxjs';
 import { ApiResponse } from '../models/api-response';
 import { Patient } from '../models/patient.interface';
+import { UpdatePatient } from '../models/update-patient.interface';
 
 @Injectable({
-  providedIn: 'root',
+  providedIn: 'root'
 })
 export class PatientService
 {
 
-  private endpoint = "Patient";
+  // Endpoint prefiksini tam təyin edirik
+  private endpoint = 'Patient';
 
   constructor(private api: ApiService) { }
 
-  // GET ALL
-  getAll(): Observable<ApiResponse<Patient[]>>
+  // ==========================================
+  // GET /api/Patient/me
+  // ==========================================
+  getMyProfile(): Observable<ApiResponse<Patient>>
   {
-    return this.api.get<ApiResponse<Patient[]>>(this.endpoint);
+    return this.api.get<ApiResponse<Patient>>(`${this.endpoint}/me`);
   }
 
-  // GET BY ID
-  getById(id: number): Observable<ApiResponse<Patient>>
+  // ==========================================
+  // PUT /api/Patient/{id}
+  // ==========================================
+  update(id: number, dto: UpdatePatient): Observable<ApiResponse<Patient>>
   {
-    return this.api.get<ApiResponse<Patient>>(`${this.endpoint}/${id}`);
+    return this.api.put<ApiResponse<Patient>>(`${this.endpoint}/${id}`, dto);
   }
 
-  // CREATE
-  create(model: Patient): Observable<ApiResponse<Patient>>
-  {
-    return this.api.post<ApiResponse<Patient>>(this.endpoint, model);
-  }
-
-  // UPDATE
-  update(id: number, model: Patient): Observable<ApiResponse<Patient>>
-  {
-    return this.api.put<ApiResponse<Patient>>(`${this.endpoint}/${id}`, model);
-  }
-
-  // DELETE
+  // ==========================================
+  // DELETE /api/Patient/{id}
+  // ==========================================
   delete(id: number): Observable<ApiResponse<boolean>>
   {
     return this.api.delete<ApiResponse<boolean>>(`${this.endpoint}/${id}`);
+  }
+  // ==========================================
+  // POST /api/Patient
+  // ==========================================
+  create(dto: UpdatePatient): Observable<ApiResponse<Patient>>
+  {
+    // Backend-in gözlədiyi endpoint: /api/Patient
+    return this.api.post<ApiResponse<Patient>>(this.endpoint, dto);
   }
 }

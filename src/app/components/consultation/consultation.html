@@ -1,0 +1,172 @@
+<div class="dashboard-wrapper">
+
+    <header class="dashboard-header">
+        <div class="header-title">
+            <h2>Müayinə və Konsultasiya Mərkəzi</h2>
+            <p>Sistemdəki aktiv konsultasiyaların idarə edilməsi</p>
+        </div>
+        <div *ngIf="loading" class="global-loader">
+            <span class="spinner"></span> Yüklənir...
+        </div>
+    </header>
+
+    <div class="dashboard-grid">
+
+        <aside class="sidebar-form">
+            <div class="panel-card">
+                <div class="panel-header" [class.editing]="consultationId">
+                    <h3>{{ consultationId ? 'Konsultasiya #' + consultationId + ' Redaktə' : 'Yeni Konsultasiya' }}</h3>
+                    <span class="mode-badge">{{ consultationId ? 'Yeniləmə Rejimi' : 'Yaratma Rejimi' }}</span>
+                </div>
+
+                <div class="panel-body">
+                    <ng-container *ngIf="!consultationId">
+                        <div class="input-field">
+                            <label><i class="icon-user"></i> Xəstə ID (Patient ID) *</label>
+                            <input type="number" [(ngModel)]="patientId" placeholder="Məs. 101">
+                        </div>
+
+                        <div class="input-field">
+                            <label><i class="icon-doctor"></i> Həkim ID (Doctor ID) *</label>
+                            <input type="number" [(ngModel)]="doctorId" placeholder="Məs. 5">
+                        </div>
+
+                        <div class="input-field">
+                            <label><i class="icon-calendar"></i> Görüş ID (Appointment ID)</label>
+                            <input type="number" [(ngModel)]="appointmentId" placeholder="Məs. 2024">
+                        </div>
+
+                        <div class="input-field full-row">
+                            <label>Şikayət (Complaint)</label>
+                            <textarea [(ngModel)]="complaint" rows="4"
+                                placeholder="Xəstənin ilkin şikayətlərini qeyd edin..."></textarea>
+                        </div>
+                    </ng-container>
+
+                    <ng-container *ngIf="consultationId">
+                        <div class="input-field full-row">
+                            <label>Diaqnoz (Diagnosis)</label>
+                            <textarea [(ngModel)]="diagnosis" rows="3" placeholder="Diaqnoz daxil edin..."></textarea>
+                        </div>
+
+                        <div class="input-field full-row">
+                            <label>Resept (Prescription)</label>
+                            <textarea [(ngModel)]="prescription" rows="3" placeholder="Yazılan dərmanlar..."></textarea>
+                        </div>
+
+                        <div class="input-field full-row">
+                            <label>Həkim Qeydləri (Doctor Notes)</label>
+                            <textarea [(ngModel)]="doctorNotes" rows="3" placeholder="Əlavə qeydlər..."></textarea>
+                        </div>
+
+                        <div class="status-checkbox-group">
+                            <label class="custom-checkbox cb-verified">
+                                <input type="checkbox" [(ngModel)]="isVerified">
+                                <span class="checkbox-box"></span> Təsdiqlənib
+                            </label>
+                            <label class="custom-checkbox cb-completed">
+                                <input type="checkbox" [(ngModel)]="isCompleted">
+                                <span class="checkbox-box"></span> Tamamlanıb
+                            </label>
+                            <label class="custom-checkbox cb-cancelled">
+                                <input type="checkbox" [(ngModel)]="isCancelled">
+                                <span class="checkbox-box"></span> Ləğv edilib
+                            </label>
+                        </div>
+                    </ng-container>
+                </div>
+
+                <div class="panel-footer">
+                    <button class="btn btn-ghost" (click)="clearForm(); consultationId = null">Təmizlə</button>
+                    <button *ngIf="!consultationId" class="btn btn-action btn-create" (click)="save()">Təsdiqlə və
+                        Yarat</button>
+                    <button *ngIf="consultationId" class="btn btn-action btn-update" (click)="update()">Dəyişikliyi
+                        Yadda Saxla</button>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <div class="panel-card">
+                <div class="panel-header">
+                    <h3>Mövcud Konsultasiyaların Siyahısı</h3>
+                    <span class="count-badge">Toplam: {{ consultations.length }}</span>
+                </div>
+
+                <div class="table-container">
+                    <table class="modern-table">
+                        <thead>
+                            <tr>
+                                <th>Konsultasiya</th>
+                                <th>İştirakçılar</th>
+                                <th>Tibbi Qeyd / Şikayət</th>
+                                <th>Status</th>
+                                <th>OTP Doğrulama</th>
+                                <th class="text-right">Əməliyyatlar</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr *ngFor="let item of consultations" [class.active-row]="consultationId === item.id">
+                                <td>
+                                    <span class="id-tag">#{{ item.id }}</span>
+                                </td>
+                                <td>
+                                    <div class="user-info">Xəstə: <span>{{ item.patientId }}</span></div>
+                                    <div class="user-info">Həkim: <span>{{ item.doctorId }}</span></div>
+                                </td>
+                                <td>
+                                    <div class="medical-brief">
+                                        <p *ngIf="item.complaint"><strong>Şikayət:</strong> {{ item.complaint }}</p>
+                                        <p *ngIf="item.diagnosis" class="diagnosis-text"><strong>Diaqnoz:</strong> {{
+                                            item.diagnosis }}</p>
+                                        <p *ngIf="!item.complaint && !item.diagnosis" class="empty-dash">-</p>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="badge-stack">
+                                        <span class="status-dot" [class.dot-true]="item.isVerified"
+                                            title="Təsdiq">Təsdiq</span>
+                                        <span class="status-dot" [class.dot-info]="item.isCompleted"
+                                            title="Bitib">Bitib</span>
+                                        <span class="status-dot" [class.dot-danger]="item.isCancelled"
+                                            title="Ləğv">Ləğv</span>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="otp-wrapper">
+                                        <button class="btn-otp-trigger" (click)="generateOtp(item.id)">
+                                            Kodu Göndər
+                                        </button>
+                                        <div class="otp-input-group" *ngIf="!item.isVerified">
+                                            <input type="text" maxlength="6" placeholder="000000" [(ngModel)]="otpCode">
+                                            <button class="btn-otp-verify" (click)="verifyOtp(item.id)">OK</button>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td>
+                                    <div class="row-actions">
+                                        <button class="action-btn btn-edit" title="Redaktə et" (click)="edit(item)">
+                                            Düzəliş
+                                        </button>
+                                        <button class="action-btn btn-delete" title="Sil" (click)="delete(item.id)">
+                                            Sil
+                                        </button>
+                                    </div>
+                                </td>
+                            </tr>
+
+                            <tr *ngIf="consultations.length === 0 && !loading">
+                                <td colspan="6" class="empty-state">
+                                    <div class="empty-box">
+                                        <p>Hər hansı bir konsultasiya tapılmadı.</p>
+                                    </div>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+
+    </div>
+</div>

@@ -22,31 +22,52 @@ export class DashboardComponent implements OnInit
     menuOpen = false;
     isModalOpen: boolean = false;
 
-
-    constructor(private authService: AuthService,
+    constructor(
+        private authService: AuthService,
         private router: Router,
         private sanitizer: DomSanitizer,
         private renderer: Renderer2
     ) { }
 
-    ngOnInit()
+    ngOnInit(): void
     {
 
-        const userId = 1; // TEST VALUE (vacibdir)
+        // 🔥 1. TOKEN CHECK (CRITICAL)
+        const token = this.authService.getToken();
 
-        this.authService.getMe(userId).subscribe({
+        if (!token)
+        {
+            console.log('NO TOKEN → redirect login');
+            this.router.navigate(['/']);
+            return;
+        }
+
+        // 🔥 2. GET USER
+        this.authService.getMe().subscribe({
+
             next: (res: any) =>
             {
                 console.log('USER:', res);
                 this.user = res.data;
             },
+
             error: (err) =>
             {
+
                 console.log('ERROR:', err);
+
+                // 🔥 3. AUTO LOGOUT ON 401
+                if (err.status === 401)
+                {
+                    console.log('TOKEN INVALID → LOGOUT');
+
+                    this.authService.logout();
+
+                    this.router.navigate(['/']);
+                }
             }
         });
     }
-
 
     /* ================= MOBILE MENU ================= */
     toggleMobileMenu(): void
@@ -59,43 +80,36 @@ export class DashboardComponent implements OnInit
             this.mobileMenuOpen ? 'hidden' : 'auto'
         );
     }
+
     /* ================= DESKTOP MENU ================= */
-    toggleMenu()
+    toggleMenu(): void
     {
         this.menuOpen = !this.menuOpen;
     }
-    // ================= DROPDOWN =================
+
+    /* ================= DROPDOWN ================= */
     toggleDropdown(event: Event): void
     {
         event.stopPropagation();
         this.isDropdownOpen = !this.isDropdownOpen;
     }
+
     @HostListener('document:click', ['$event'])
     onDocumentClick(event: Event): void
     {
-
         const target = event.target as HTMLElement;
 
-        // dropdown xaricinə click
         if (!target.closest('.dropdown'))
         {
             this.isDropdownOpen = false;
             this.menuOpen = false;
         }
 
-        // burger xaricinə click
-        if (
-            !target.closest('.burger') &&
-            !target.closest('.navbar')
-        )
+        if (!target.closest('.burger') && !target.closest('.navbar'))
         {
             this.mobileMenuOpen = false;
 
-            this.renderer.setStyle(
-                document.body,
-                'overflow',
-                'auto'
-            );
+            this.renderer.setStyle(document.body, 'overflow', 'auto');
         }
     }
 
@@ -104,23 +118,19 @@ export class DashboardComponent implements OnInit
     {
         this.closeAllMenus();
     }
-    closeModal()
+
+    closeModal(): void
     {
         this.isModalOpen = false;
-        document.body.style.overflow = "auto";
+        document.body.style.overflow = 'auto';
     }
 
-    /* CLOSE ALL */
     closeAllMenus(): void
     {
         this.mobileMenuOpen = false;
         this.menuOpen = false;
 
-        this.renderer.setStyle(
-            document.body,
-            'overflow',
-            'auto'
-        );
+        this.renderer.setStyle(document.body, 'overflow', 'auto');
     }
 
     goDashboard(): void

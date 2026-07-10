@@ -30,6 +30,25 @@ export class RegisterComponent
       role: Number(this.role)
     };
 
+    // 🔥 NEW: send verification code
+    this.auth.sendVerification(this.email).subscribe({
+      next: () =>
+      {
+        console.log('Verification code sent');
+
+        // 👉 redirect to verify page
+        this.router.navigate(['/verify'], {
+          queryParams: { email: this.email }
+        });
+      },
+      error: (err) =>
+      {
+        console.log('VERIFICATION ERROR:', err);
+      }
+    });
+
+    // login //
+
     this.auth.register(payload).subscribe({
       next: () =>
       {
